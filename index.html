@@ -671,7 +671,6 @@
     <span></span><span></span><span></span>
   </button>
   <nav class="menu-panel" id="menuPanel" aria-label="Main menu">
-    <a href="#" id="musicToggle">&#9835; Music: Off</a>
     <a href="#" id="openDash">My Dashboard</a>
     <a href="#packages">Packages</a>
     <a href="#order">Order Online</a>
@@ -2759,25 +2758,6 @@
 </script>
 
 
-<audio id="bgm" src="music.mp3" loop preload="none"></audio>
-
-<script>
-(function(){
-  // Background music from music.mp3 (put your own or royalty-free file next to index.html)
-  const a = document.getElementById('bgm'), item = document.getElementById('musicToggle');
-  let on = false;
-  function show(){ item.innerHTML = (on ? '&#10074;&#10074;' : '&#9835;') + ' Music: ' + (on ? 'On' : 'Off'); }
-  function setOn(v){ on = v; show(); }
-  a.addEventListener('error', () => { setOn(false); window.alfaToast && window.alfaToast('Music file not found', 'Add music.mp3 next to index.html'); });
-  item.addEventListener('click', async e => {
-    e.preventDefault();
-    if (on){ a.pause(); setOn(false); return; }
-    try { await a.play(); setOn(true); }
-    catch(err) { setOn(false); window.alfaToast && window.alfaToast('Music could not start', 'Check that music.mp3 is uploaded'); }
-  });
-  show();
-})();
-</script>
 
 </body>
 </html>
