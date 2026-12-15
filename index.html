@@ -681,6 +681,11 @@
   .chat-panel{width:min(440px,94vw) !important;height:min(72vh,640px) !important;bottom:calc(76px + env(safe-area-inset-bottom,0px)) !important}
   .chat-panel .chat-msgs{font-size:15px}
   .chat-panel .chat-input input,.chat-panel .chat-input textarea{font-size:15px}
+
+  /* AI chat window: larger again */
+  .chat-panel{width:min(540px,96vw) !important;height:min(84vh,780px) !important;max-height:88vh !important;border-radius:20px !important}
+  .chat-panel .chat-msgs{font-size:16px;line-height:1.55}
+  .chat-panel .chat-input input,.chat-panel .chat-input textarea{font-size:16px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
@@ -1397,7 +1402,7 @@
 <script>
 (function(){
   // Paste the Web app URL from Apps Script (Deploy > Manage deployments) here:
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQKCpvXaw4SqCcKUViPnDM90boVymd1nrsW1VfRps0Gi_jd_qxWggCdTWuWX5pJD3z/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXxMsJSdEvlao7E1kx9HwMtnYK_UMcV9moSPXm0dhsEJN5yR0uHPal_j-2scXXGOAw/exec';
   const $ = id => document.getElementById(id);
   const digits = p => String(p).replace(/\D/g,'').slice(-9);
 
@@ -1687,7 +1692,7 @@
 
 <script>
 (function(){
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQKCpvXaw4SqCcKUViPnDM90boVymd1nrsW1VfRps0Gi_jd_qxWggCdTWuWX5pJD3z/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXxMsJSdEvlao7E1kx9HwMtnYK_UMcV9moSPXm0dhsEJN5yR0uHPal_j-2scXXGOAw/exec';
   function animate(el, target){
     const dur = 1400, start = performance.now();
     function frame(now){
@@ -1829,7 +1834,7 @@
 (function(){
   const $ = id => document.getElementById(id);
   const panel = $('chatPanel'), msgs = $('chatMsgs'), input = $('chatIn');
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQKCpvXaw4SqCcKUViPnDM90boVymd1nrsW1VfRps0Gi_jd_qxWggCdTWuWX5pJD3z/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXxMsJSdEvlao7E1kx9HwMtnYK_UMcV9moSPXm0dhsEJN5yR0uHPal_j-2scXXGOAw/exec';
   const WA = 'https://wa.me/94701693583';
   let LANG = 'en';
 
@@ -1994,7 +1999,7 @@
     }
     box.textContent = 'Loading your orders...';
     try {
-      const r = await fetch('https://script.google.com/macros/s/AKfycbwQKCpvXaw4SqCcKUViPnDM90boVymd1nrsW1VfRps0Gi_jd_qxWggCdTWuWX5pJD3z/exec', {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      const r = await fetch('https://script.google.com/macros/s/AKfycbxXxMsJSdEvlao7E1kx9HwMtnYK_UMcV9moSPXm0dhsEJN5yR0uHPal_j-2scXXGOAw/exec', {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
         body: JSON.stringify({action:'myorders', credential: window.googleCred})});
       const d = await r.json();
       if (!d.ok){ box.textContent = d.error || 'Could not load orders.'; return; }
@@ -2063,7 +2068,7 @@
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQKCpvXaw4SqCcKUViPnDM90boVymd1nrsW1VfRps0Gi_jd_qxWggCdTWuWX5pJD3z/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXxMsJSdEvlao7E1kx9HwMtnYK_UMcV9moSPXm0dhsEJN5yR0uHPal_j-2scXXGOAw/exec';
   const modal = $('payModal');
   const digits = p => String(p).replace(/\D/g,'').slice(-9);
 
@@ -2296,7 +2301,7 @@
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQKCpvXaw4SqCcKUViPnDM90boVymd1nrsW1VfRps0Gi_jd_qxWggCdTWuWX5pJD3z/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXxMsJSdEvlao7E1kx9HwMtnYK_UMcV9moSPXm0dhsEJN5yR0uHPal_j-2scXXGOAw/exec';
   const store = {
     get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
     set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
@@ -2474,7 +2479,7 @@
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQKCpvXaw4SqCcKUViPnDM90boVymd1nrsW1VfRps0Gi_jd_qxWggCdTWuWX5pJD3z/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXxMsJSdEvlao7E1kx9HwMtnYK_UMcV9moSPXm0dhsEJN5yR0uHPal_j-2scXXGOAw/exec';
   const m = $('adminModal');
   function setAdmin(show){ m.classList.toggle('open', show); m.setAttribute('aria-hidden', !show); document.body.style.overflow = show ? 'hidden' : ''; }
   $('openAdmin').addEventListener('click', e => { e.preventDefault(); setAdmin(true); });
