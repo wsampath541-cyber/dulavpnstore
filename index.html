@@ -676,6 +676,11 @@
 
   /* Speed test: the on-page result card is hidden (the test still runs and the image still downloads) */
   #btnSpeed ~ .tout, #btnSpeed ~ #spHist{display:none !important}
+
+  /* AI chat window: bigger */
+  .chat-panel{width:min(440px,94vw) !important;height:min(72vh,640px) !important;bottom:calc(76px + env(safe-area-inset-bottom,0px)) !important}
+  .chat-panel .chat-msgs{font-size:15px}
+  .chat-panel .chat-input input,.chat-panel .chat-input textarea{font-size:15px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
