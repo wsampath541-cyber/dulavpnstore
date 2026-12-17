@@ -739,6 +739,19 @@
   /* Apps & VPN Clients: ad block / speed card */
   #appsModal .ad-card{margin:14px 0}
   #appsModal .ad-card h3{margin:0 0 6px}
+
+  /* AI chat window: a bit smaller */
+  .chat-panel{width:min(380px,92vw) !important;height:min(62vh,520px) !important;max-height:70vh !important;border-radius:16px !important}
+  .chat-panel .chat-msgs{font-size:14px;line-height:1.5}
+  .chat-panel .chat-input input,.chat-panel .chat-input textarea{font-size:14px}
+
+  /* AI chat window: height 75% of the screen */
+  .chat-panel{height:75vh !important;max-height:80vh !important}
+
+  /* AI chat window: height 85% of the screen */
+  .chat-panel{height:85vh !important;max-height:90vh !important}
+
+  .chat-support{display:none !important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
@@ -1880,8 +1893,7 @@
     <input id="chatIn" type="text" placeholder="Type your question..." autocomplete="off">
     <button id="chatSend" type="button">Send</button>
   </div>
-  <div class="chat-support">Need human support: <a class="wa" href="https://wa.me/94701693583" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+94701693583">Call</a><a class="tk" href="mailto:wsampath541@gmail.com">Ticket</a></div>
-  <div class="chat-sig">D.S.W</div>
+    <div class="chat-sig">D.S.W</div>
 </div>
 
 
