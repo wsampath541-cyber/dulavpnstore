@@ -995,6 +995,9 @@
         <div><span>Package:</span> <b id="dPkg"></b></div>
         <div><span>Price:</span> <b id="dPrice"></b></div>
         <div><span>Date:</span> <b id="dDate"></b></div>
+ <div id="dUsageRow" style="display:block;margin-top:8px"><div style="font-size:13px;color:#cfe3ff;margin-bottom:4px">VPN usage: <b id="dUsage"></b></div><div style="height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden"><div id="dUsageBar" style="height:100%;width:0%;background:linear-gradient(90deg,#0a6cff,#4da3ff);border-radius:99px;transition:width .6s"></div></div></div>
+ <div id="dUsageLinkRow" style="display:none;margin-top:8px"><a class="btn" id="dUsageLink" href="#" target="_blank" rel="noopener">Check usage</a></div>
+ <div id="dSubRow" style="display:none;margin-top:10px"><div style="font-size:13px;color:#cfe3ff;margin-bottom:4px">Subscription link</div><div id="dSubText" style="word-break:break-all;font-size:12px;color:#4da3ff;margin-bottom:6px"></div><button class="btn" id="dSubCopy" type="button">Copy</button></div>
         <div><span>Status:</span> <span class="badge" id="dStatus"></span></div>
         <div id="dVpn" style="display:none;margin-top:12px"></div>
       </div>
@@ -1470,7 +1473,7 @@
 <script>
 (function(){
   // Paste the Web app URL from Apps Script (Deploy > Manage deployments) here:
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXxMsJSdEvlao7E1kx9HwMtnYK_UMcV9moSPXm0dhsEJN5yR0uHPal_j-2scXXGOAw/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwcbyRpJkUXNUFL5EZkHIyYcr4tv2LUFXIcQRhZlHRAijSLMr-DnD_x5oFODpsk-Lz4/exec';
   const $ = id => document.getElementById(id);
   const digits = p => String(p).replace(/\D/g,'').slice(-9);
 
@@ -1540,7 +1543,7 @@
       if (!d.found) { $('dMsg').textContent = 'No order found. Check your phone number and Order ID.'; return; }
       $('dMsg').textContent = '';
       $('dOrder').textContent = d.orderId;
-      $('dPkg').textContent = d.pkg;
+      $('dPkg').textContent = d.pkg; $('dUsage').textContent = d.usage || ''; (function(){ const m = String(d.usage || '').match(/([\d.]+)\s*GB\s*of\s*([\d.]+)\s*GB/i); const pct = m && parseFloat(m[2]) > 0 ? Math.min(100, Math.round(parseFloat(m[1]) / parseFloat(m[2]) * 100)) : 0; $('dUsageBar').style.width = pct + '%'; $('dUsageBar').style.background = pct >= 90 ? 'linear-gradient(90deg,#ff4d4d,#ff8a8a)' : 'linear-gradient(90deg,#0a6cff,#4da3ff)'; })();  $('dUsageRow').style.display = 'block'; if (!d.usage) $('dUsage').textContent = 'Usage not updated yet'; const sub = $('dSubRow'); if (d.subLink){ $('dSubText').textContent = d.subLink; sub.style.display = 'block'; const sc = $('dSubCopy'); sc.onclick = async () => { try { await navigator.clipboard.writeText(d.subLink); sc.textContent = 'Copied'; } catch(e) { sc.textContent = 'Copy failed'; } setTimeout(() => sc.textContent = 'Copy', 1500); }; } else { sub.style.display = 'none'; } const ul = $('dUsageLink'); if (d.usageLink){ ul.href = d.usageLink; $('dUsageLinkRow').style.display = 'block'; } else { $('dUsageLinkRow').style.display = 'none'; }
       $('dPrice').textContent = d.price;
       $('dDate').textContent = d.date;
       const vbox = $('dVpn');
@@ -1558,6 +1561,11 @@
           setTimeout(() => cp.textContent = 'Copy link', 1500);
         });
         vbox.appendChild(lab); vbox.appendChild(lnk); vbox.appendChild(cp);
+        const qrBox = document.createElement('div'); qrBox.className = 'vpn-qr';
+        const qrTitle = document.createElement('div'); qrTitle.textContent = 'QR code (phone එකෙන් scan කරන්න)'; qrTitle.style.cssText = 'font-size:13px;color:#cfe3ff;margin:10px 0 6px';
+        const qrCanvas = document.createElement('div'); qrCanvas.style.cssText = 'display:inline-block;background:#fff;padding:8px;border-radius:10px';
+        qrBox.appendChild(qrTitle); qrBox.appendChild(qrCanvas); vbox.appendChild(qrBox);
+        try { if (window.QRCode) new QRCode(qrCanvas, { text: d.vpnLink, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M }); } catch(e) {}
         vbox.style.display = 'block';
       } else {
         vbox.style.display = 'none';
@@ -1760,7 +1768,7 @@
 
 <script>
 (function(){
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXxMsJSdEvlao7E1kx9HwMtnYK_UMcV9moSPXm0dhsEJN5yR0uHPal_j-2scXXGOAw/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwcbyRpJkUXNUFL5EZkHIyYcr4tv2LUFXIcQRhZlHRAijSLMr-DnD_x5oFODpsk-Lz4/exec';
   function animate(el, target){
     const dur = 1400, start = performance.now();
     function frame(now){
@@ -1901,7 +1909,7 @@
 (function(){
   const $ = id => document.getElementById(id);
   const panel = $('chatPanel'), msgs = $('chatMsgs'), input = $('chatIn');
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXxMsJSdEvlao7E1kx9HwMtnYK_UMcV9moSPXm0dhsEJN5yR0uHPal_j-2scXXGOAw/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwcbyRpJkUXNUFL5EZkHIyYcr4tv2LUFXIcQRhZlHRAijSLMr-DnD_x5oFODpsk-Lz4/exec';
   const WA = 'https://wa.me/94701693583';
   let LANG = 'en';
 
@@ -2066,7 +2074,7 @@
     }
     box.textContent = 'Loading your orders...';
     try {
-      const r = await fetch('https://script.google.com/macros/s/AKfycbxXxMsJSdEvlao7E1kx9HwMtnYK_UMcV9moSPXm0dhsEJN5yR0uHPal_j-2scXXGOAw/exec', {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      const r = await fetch('https://script.google.com/macros/s/AKfycbwcbyRpJkUXNUFL5EZkHIyYcr4tv2LUFXIcQRhZlHRAijSLMr-DnD_x5oFODpsk-Lz4/exec', {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
         body: JSON.stringify({action:'myorders', credential: window.googleCred})});
       const d = await r.json();
       if (!d.ok){ box.textContent = d.error || 'Could not load orders.'; return; }
@@ -2135,7 +2143,7 @@
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXxMsJSdEvlao7E1kx9HwMtnYK_UMcV9moSPXm0dhsEJN5yR0uHPal_j-2scXXGOAw/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwcbyRpJkUXNUFL5EZkHIyYcr4tv2LUFXIcQRhZlHRAijSLMr-DnD_x5oFODpsk-Lz4/exec';
   const modal = $('payModal');
   const digits = p => String(p).replace(/\D/g,'').slice(-9);
 
@@ -2368,7 +2376,7 @@
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXxMsJSdEvlao7E1kx9HwMtnYK_UMcV9moSPXm0dhsEJN5yR0uHPal_j-2scXXGOAw/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwcbyRpJkUXNUFL5EZkHIyYcr4tv2LUFXIcQRhZlHRAijSLMr-DnD_x5oFODpsk-Lz4/exec';
   const store = {
     get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
     set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
@@ -2553,7 +2561,7 @@
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXxMsJSdEvlao7E1kx9HwMtnYK_UMcV9moSPXm0dhsEJN5yR0uHPal_j-2scXXGOAw/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwcbyRpJkUXNUFL5EZkHIyYcr4tv2LUFXIcQRhZlHRAijSLMr-DnD_x5oFODpsk-Lz4/exec';
   const m = $('adminModal');
   function setAdmin(show){ m.classList.toggle('open', show); m.setAttribute('aria-hidden', !show); document.body.style.overflow = show ? 'hidden' : ''; }
   $('openAdmin').addEventListener('click', e => { e.preventDefault(); setAdmin(true); });
@@ -3163,5 +3171,6 @@
 })();
 </script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </body>
 </html>
