@@ -790,6 +790,11 @@
   /* My Dashboard: VPN link, subscription link and QR each sit in their own card */
   #dashModal #dVpn, #dashModal #dSubRow{background:rgba(7,16,41,.88);border:1px solid #1e90ff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 0 18px rgba(30,144,255,.3)}
   #dashModal .vpn-qr{background:rgba(7,16,41,.88);border:1px solid #1e90ff;border-radius:16px;padding:12px;margin-top:12px;box-shadow:0 0 18px rgba(30,144,255,.3)}
+
+  /* Dashboard cards: clearly separate, each with its own accent colour */
+  #dashModal #dVpn{margin-top:18px !important;border-color:#1e90ff !important}
+  #dashModal #dSubRow{margin-top:18px !important;border-color:#a78bfa !important;box-shadow:0 0 18px rgba(167,139,250,.3) !important}
+  #dashModal .vpn-qr{margin-top:18px !important;border-color:#22d3ee !important;box-shadow:0 0 18px rgba(34,211,238,.3) !important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
@@ -1603,7 +1608,7 @@
         const qrBox = document.createElement('div'); qrBox.className = 'vpn-qr';
         const qrTitle = document.createElement('div'); qrTitle.textContent = 'QR code (phone එකෙන් scan කරන්න)'; qrTitle.style.cssText = 'font-size:13px;color:#cfe3ff;margin:10px 0 6px';
         const qrCanvas = document.createElement('div'); qrCanvas.style.cssText = 'display:inline-block;background:#fff;padding:8px;border-radius:10px';
-        qrBox.appendChild(qrTitle); qrBox.appendChild(qrCanvas); vbox.appendChild(qrBox);
+        const oldQr = document.querySelector('#dashModal .vpn-qr'); if (oldQr) oldQr.remove(); qrBox.appendChild(qrTitle); qrBox.appendChild(qrCanvas); vbox.insertAdjacentElement('afterend', qrBox);
         window.__drawQR(qrCanvas, d.vpnLink);
         vbox.style.display = 'block';
       } else {
