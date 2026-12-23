@@ -795,6 +795,19 @@
   #dashModal #dVpn{margin-top:18px !important;border-color:#1e90ff !important}
   #dashModal #dSubRow{margin-top:18px !important;border-color:#a78bfa !important;box-shadow:0 0 18px rgba(167,139,250,.3) !important}
   #dashModal .vpn-qr{margin-top:18px !important;border-color:#22d3ee !important;box-shadow:0 0 18px rgba(34,211,238,.3) !important}
+
+  /* Dashboard: every block sits inside its own card, nothing sticks out of the card edge */
+  #dashModal #dVpn, #dashModal #dSubRow, #dashModal .vpn-qr{box-sizing:border-box !important;max-width:100% !important;width:100% !important;margin-left:0 !important;margin-right:0 !important;overflow:hidden !important}
+  #dashModal .vpn-qr{text-align:center}
+  #dashModal .vpn-qr > div:last-child{display:flex !important;justify-content:center !important;max-width:100% !important;overflow:hidden !important}
+  #dashModal .vpn-qr canvas, #dashModal .vpn-qr img{max-width:100% !important;width:min(180px,100%) !important;height:auto !important;aspect-ratio:1 / 1}
+
+  /* Setup Guides: the support text sits inside its own card */
+  #guides .setup-help{background:rgba(7,16,41,.9) !important;border:1px solid #1e90ff !important;border-radius:16px !important;padding:16px !important;margin:0 0 16px !important;box-shadow:0 0 18px rgba(30,144,255,.3) !important;box-sizing:border-box;width:100%}
+
+  /* Setup Guides support card: only the border line is green */
+  #guides .setup-help{background:rgba(7,16,41,.9) !important;border:2px solid #22c55e !important;box-shadow:0 0 12px rgba(34,197,94,.45) !important}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
@@ -1299,6 +1312,9 @@
   <button class="modal-close" id="closeGuides" type="button" aria-label="Close setup guides">&#10005;</button>
   <section class="guides" id="guides">
     <h2>&#127909; Setup Guides</h2>
+    <div class="sguide setup-help"><pre style="white-space:pre-wrap;font-family:inherit;margin:0 0 10px;text-align:center;color:#fff;font-size:14px;line-height:1.5">┌───⋆⋅☆⋅⋆──┐
+  𝐀𝐋𝐅𝐀 𝐍𝐄𝐓 𝐁𝐋𝐀𝐒𝐓𝐄𝐑
+└───⋆⋅☆⋅⋆──┘</pre><p style="margin:0 0 10px">සියලුම සේවාවන් WHATSAPP මාර්ගයෙන් ද ලබා ගැනීම හැකි අතර VPN SETUP කිරීම සම්බන්ධව ඔබට ඇති ගැටලු සඳහා සියලුම උපදෙස් ලබා දීමක් සිදු කෙරේ.</p><div style="font-size:13px;color:#9db7e6;margin-bottom:8px">Wh.msg 👇</div><a class="btn" href="https://wa.me/94710936169?text=Hi%20ALFA%20NET%20peck%20" target="_blank" rel="noopener">Contact</a></div>
     <div class="sguide">
       <h3>1. App එක install කරන්න</h3>
       <ol>
@@ -1349,6 +1365,9 @@
         <a class="btn" href="https://youtube.com/shorts/eQ2Fb_rrAhc" target="_blank" rel="noopener">Watch on YouTube</a>
       </div>
     </div>
+  
+  
+  
   </section>
 </div>
 
@@ -1362,53 +1381,34 @@
 </div>
 <div class="tos-wrap">
   <section class="tos" id="terms">
-    <h2>Terms of Service</h2>
-    <div class="sub">ALFA NET BLASTER</div>
-
-    <h3>1. Orders සහ ගෙවීම (Orders and Payment)</h3>
-    <ul>
-      <li>Order එකක් Pending වෙන්නේ, ගෙවීම සහ තහවුරු කිරීම සම්පූර්ණ වන තෙක්.</li>
-      <li>ගෙවීම් ක්‍රම: [eZ Cash / Bank transfer / වෙනත්].</li>
-      <li>මිල සහ package විස්තර වෙනස් වීමට හැකියි. ගෙවා ඇති order එකට මිල වෙනස් වෙන්නේ නැහැ.</li>
-    </ul>
-
-    <h3>2. Speed සහ සේවාවේ ගුණාත්මකභාවය (Speed and Quality)</h3>
-    <ul>
-      <li>Speed, ping සහ connection stability, network, location, device සහ වෙලාව අනුව වෙනස් වෙනවා.</li>
-      <li>අපි නිශ්චිත වේගයක් හෝ 100% uptime එකක් සහතික කරන්නේ නැහැ.</li>
-      <li>Server එක නඩත්තුව හෝ telco ගේ network ගැටලු නිසා තාවකාලිකව සේවාව බාධා වෙන්න පුළුවන්.</li>
-    </ul>
-
-    <h3>3. පාරිභෝගිකයාගේ වගකීම් (Customer Responsibilities)</h3>
-    <ul>
-      <li>ශ්‍රී ලංකාවේ නීති, telecom provider ගේ terms, සහ TRCSL රීති පිළිපදින්න.</li>
-      <li>Spam, fraud, හැකිං, DDoS, malware, හෝ වෙනත් අවසරයක් නැති activity සඳහා සේවාව පාවිච්චි නොකරන්න.</li>
-      <li>Config, account, හෝ subscription link එක වෙනත් කෙනෙකුට විකුණන්න හෝ බෙදාගන්න එපා (අවසරය ඇති නම් හැර).</li>
-      <li>Config එක ලබා දුන් ගිණුම් ආරක්ෂා කරන්න.</li>
-    </ul>
-
-    <h3>4. Refund (ආපසු ගෙවීම්)</h3>
-    <ul>
-      <li>Order එක සක්‍රිය කළ පසු, refund එකක් ලැබෙන්නේ <b>පැය 24</b> ඇතුළත, සහ ඒ වගේ තාක්ෂණික දෝෂයක් නිසා සේවාව භාවිතා කළ නොහැකි නම් පමණයි.</li>
-      <li>Data usage වලින් පස්සේ refund එකක් නැහැ.</li>
-      <li>Refund ඉල්ලීම් දකුණු පහළ chat බොත්තම හරහා යවන්න.</li>
-    </ul>
-
-    <h3>5. Privacy (පෞද්ගලිකත්වය)</h3>
-    <ul>
-      <li>Order එකට අවශ්‍ය නම, phone number, package, සහ service විස්තර විතරක් අපි එකතු කරනවා.</li>
-      <li>මේ දත්ත භාවිතා වෙන්නේ order එක සැකසීමට, support ලබා දීමට, සහ නව order එකක් ගැන ඔබට දැනුම් දීමට පමණයි.</li>
-      <li>අවශ්‍ය නැති දත්ත තියාගන්නේ නැහැ, තුන්වන පාර්ශවයන්ට විකුණන්නේ නැහැ.</li>
-    </ul>
-
-    <h3>6. වගකීමේ සීමාව (Limitation of Liability)</h3>
-    <p>සේවාව භාවිතා කිරීමෙන් හෝ භාවිතා කළ නොහැකි වීමෙන් ඇතිවන වක්‍ර හෝ ප්‍රතිඵල හානි සඳහා අපි වගකීම් දරන්නේ නැහැ. අපේ වගකීම ගෙවූ මුදල දක්වා පමණයි.</p>
-
-    <h3>7. සම්බන්ධ වන්න (Contact)</h3>
-    <ul>
-      <li>WhatsApp: <b>+94 70 169 3583</b></li>
-    </ul>
-  </section>
+<h2>Terms of Service</h2>
+<div class="sub">ALFA NET BLASTER</div>
+<h3>1. ඇණවුම් සහ ගෙවීම් (Orders and Payment)</h3>
+<p>ඇණවුමක් "Pending" තත්වයේ පවතින්නේ ගෙවීම සහ තහවුරු කිරීම සම්පූර්ණ වන තුරුය.</p>
+<p>ගෙවීම් ක්‍රම: [eZ Cash / බැංකු මාරුව / වෙනත්].</p>
+<p>මිල සහ පැකේජ විස්තර වෙනස් විය හැකිය. ගෙවා ඇති ඇණවුමක මිල වෙනස් නොවේ.</p>
+<h3>2. වේගය සහ සේවාවේ ගුණාත්මකභාවය (Speed and Quality)</h3>
+<p>වේගය, ping සහ සම්බන්ධතාවයේ ස්ථායිතාව ජාලය, ස්ථානය, උපාංගය සහ වේලාව අනුව වෙනස් වේ.</p>
+<p>නිශ්චිත වේගයක් හෝ 100% uptime එකක් අපි සහතික නොකරමු.</p>
+<p>සේවාදායක නඩත්තුව හෝ telco ජාල ගැටලු නිසා සේවාව තාවකාලිකව බාධා විය හැකිය.</p>
+<h3>3. පාරිභෝගිකයාගේ වගකීම් (Customer Responsibilities)</h3>
+<p>ශ්‍රී ලංකාවේ නීති, telecom provider ගේ නියම සහ TRCSL රීති අනුගමනය කළ යුතුය.</p>
+<p>Spam, වංචා, hacking, DDoS, malware, හෝ අවසරයක් නොමැති ක්‍රියාකාරකම් සඳහා සේවාව භාවිතා නොකළ යුතුය.</p>
+<p>Config, ගිණුම් හෝ subscription link වෙනත් අයට විකිණීම හෝ බෙදා ගැනීම නොකළ යුතුය (අවසරය ඇති විට හැර).</p>
+<p>ලබා දී ඇති config ගිණුම ආරක්ෂිතව තබා ගන්න.</p>
+<h3>4. ආපසු ගෙවීම (Refund)</h3>
+<p>ඇණවුම සක්‍රිය කිරීමෙන් පසු, පැය 24ක් ඇතුළත, සේවාව භාවිතා කළ නොහැකි වන තාක්ෂණික දෝෂයක් පමණක් සඳහා ආපසු ගෙවීමක් ලැබේ.</p>
+<p>දත්ත භාවිතයෙන් පසු ආපසු ගෙවීමක් නොලැබේ.</p>
+<p>ආපසු ගෙවීම් ඉල්ලීම් පහළ දකුණු පැත්තේ chat බොත්තම හරහා යොමු කරන්න.</p>
+<h3>5. පෞද්ගලිකත්වය (Privacy)</h3>
+<p>ඇණවුම සඳහා අවශ්‍ය දුරකථන අංකය, පැකේජය සහ සේවා විස්තර පමණක් අපි එකතු කරමු.</p>
+<p>මෙම දත්ත භාවිතා වන්නේ ඇණවුම සැකසීමට, සහාය ලබා දීමට සහ නව ඇණවුම් ගැන දැනුම් දීමට පමණි.</p>
+<p>අවශ්‍ය නොවන දත්ත තබා නොගන්නා අතර තුන්වන පාර්ශවයන්ට විකිණීමක් නොකරමු.</p>
+<h3>6. වගකීමේ සීමාව (Limitation of Liability)</h3>
+<p>සේවාව භාවිතා කිරීමෙන් හෝ භාවිතා කළ නොහැකි වීමෙන් ඇතිවන වක්‍ර හෝ ප්‍රතිඵල හානි සඳහා අපි වගකීම භාර නොගනිමු. අපේ වගකීම ගෙවූ මුදල දක්වා පමණි.</p>
+<h3>7. සම්බන්ධ වන්න (Contact)</h3>
+<p>WhatsApp: <b>+94 70 169 3583</b></p>
+</section>
 </div>
 <footer>
   
@@ -3243,5 +3243,8 @@ window.__drawQR = function(el, text){
     }));
 };
 </script>
+
+
+
 </body>
 </html>
