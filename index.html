@@ -808,6 +808,20 @@
   /* Setup Guides support card: only the border line is green */
   #guides .setup-help{background:rgba(7,16,41,.9) !important;border:2px solid #22c55e !important;box-shadow:0 0 12px rgba(34,197,94,.45) !important}
 
+
+  /* Apps & VPN Clients: cards in a cleaner, app-store style layout */
+  #apps .acard{background:linear-gradient(160deg,rgba(8,42,58,.92),rgba(7,16,41,.92)) !important;border:1px solid #0e7490 !important;border-radius:20px !important;padding:18px 18px 16px !important;margin:14px 0 !important;box-shadow:0 0 16px rgba(34,211,238,.12) !important}
+  #apps .acard h3{font-size:19px !important;margin:0 0 4px !important;color:#fff !important}
+  #apps .acard .sub{color:#7dd3fc !important;font-size:13px !important;font-weight:600;margin-bottom:12px !important}
+  #apps .acard .btn{display:block !important;width:100% !important;text-align:center !important;border-radius:14px !important;padding:12px 14px !important;background:rgba(6,78,92,.45) !important;border:1px solid #22d3ee !important;color:#67e8f9 !important;font-weight:700 !important;box-shadow:none !important;margin:6px 0 0 !important}
+  #apps .acard .btn + .btn{margin-top:8px !important}
+
+  .app-ico{width:52px;height:52px;border-radius:14px;background:rgba(8,47,73,.6);border:1px solid #0e7490;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+
+  /* Apps & VPN Clients: text uses the same cyan colour as the download cards */
+  #apps h2, #apps .intro, #apps > p, #apps .qsg li, #apps .qsg h3, #apps .qsg p, #apps .acard p, #apps .acard .sub, #apps .badge-title{color:#67e8f9 !important}
+  #apps .acard h3{color:#67e8f9 !important}
+  #apps .qsg b{color:#a5f3fc !important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
@@ -1065,7 +1079,7 @@
   <button class="modal-close" id="closeApps" type="button" aria-label="Close apps">&#10005;</button>
   <section class="apps" id="apps">
     <h2>&#128241; Apps &amp; VPN Clients</h2>
-    <p class="intro">Download recommended V2Ray, VLESS, and Sing-box client applications for Android, Windows PC, iPhone/iPad, and macOS. Connect with your FIREVPNs subscription link across all your devices.</p>
+    <p class="intro">Download recommended V2Ray, VLESS, and Sing-box client applications for Android, Windows PC, iPhone/iPad, and macOS. Connect with your ALFA VPN subscription link across all your devices.</p>
     <div class="qsg">
       <span class="badge-title">Quick Setup Guide</span>
       <h3>3 Simple Steps to Connect</h3>
@@ -1077,40 +1091,40 @@
     </div>
 
     <div class="agrid">
-      <div class="acard">
+      <div class="acard"><div class="app-ico"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="#38bdf8" d="M3 5.5l8-1.1v7.6H3zM12 4.3l9-1.3v8.6h-9zM3 12.6h8v7.6l-8-1.1zM12 12.6h9v8.7l-9-1.3z"/></svg></div>
         <h3>v2rayN</h3>
         <div class="sub">Windows 10 / 11</div>
         <a class="btn" href="https://github.com/2dust/v2rayN/releases" target="_blank" rel="noopener">&#11015; Windows</a>
       </div>
-      <div class="acard">
+      <div class="acard"><div class="app-ico"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="#e2e8f0" d="M16.4 12.6c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.1 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.9-2.2.9-1.3 1.3-2.6 1.3-2.7 0 0-2.4-.9-2.8-3.6zM14.3 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg></div>
         <h3>Shadowrocket</h3>
         <div class="sub">Android / iPhone</div>
         <a class="btn" href="https://download.getshadowrocket.org/android.apk" target="_blank" rel="noopener">&#11015; Android</a>
         <a class="btn" href="https://apps.apple.com/us/app/shadowrocket/id932747118" target="_blank" rel="noopener">&#11015; App Store (iPhone)</a>
       </div>
-      <div class="acard">
+      <div class="acard"><div class="app-ico"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="#e2e8f0" d="M16.4 12.6c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.1 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.9-2.2.9-1.3 1.3-2.6 1.3-2.7 0 0-2.4-.9-2.8-3.6zM14.3 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg></div>
         <h3>V2Box</h3>
         <div class="sub">iPhone / Android</div>
         <a class="btn" href="https://geo.itunes.apple.com/app/v2box-v2ray-client/id6446814690" target="_blank" rel="noopener">&#11015; App Store</a>
         <a class="btn" href="https://play.google.com/store/apps/details?id=dev.hexasoftware.v2box" target="_blank" rel="noopener">&#11015; Play Store</a>
       </div>
-      <div class="acard">
+      <div class="acard"><div class="app-ico"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="#93c5fd" d="M4 5h16v10H4zM2 17h20v1.5H2z"/></svg></div>
         <h3>V2Box for macOS</h3>
         <div class="sub">macOS</div>
         <a class="btn" href="https://geo.itunes.apple.com/app/v2box-v2ray-client/id6446814690" target="_blank" rel="noopener">&#11015; macOS</a>
       </div>
-      <div class="acard">
+      <div class="acard"><div class="app-ico"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="#38bdf8" d="M3 5.5l8-1.1v7.6H3zM12 4.3l9-1.3v8.6h-9zM3 12.6h8v7.6l-8-1.1zM12 12.6h9v8.7l-9-1.3z"/></svg></div>
         <h3>Netmod</h3>
         <div class="sub">Windows PC / Android</div>
         <a class="btn" href="https://netmod-vpn-client.en.softonic.com/download" target="_blank" rel="noopener">&#11015; Windows</a>
         <a class="btn" href="https://play.google.com/store/apps/details?id=com.netmod.syna" target="_blank" rel="noopener">&#11015; Play Store</a>
       </div>
-      <div class="acard">
+      <div class="acard"><div class="app-ico"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="#e2e8f0" d="M16.4 12.6c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.1 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.9-2.2.9-1.3 1.3-2.6 1.3-2.7 0 0-2.4-.9-2.8-3.6zM14.3 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg></div>
         <h3>NPV Tunnel</h3>
         <div class="sub">iPhone / iPad</div>
         <a class="btn" href="https://apps.apple.com/us/app/npv-tunnel/id1629465476" target="_blank" rel="noopener">&#11015; App Store</a>
       </div>
-      <div class="acard">
+      <div class="acard"><div class="app-ico"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="#e2e8f0" d="M16.4 12.6c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.1 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.9-2.2.9-1.3 1.3-2.6 1.3-2.7 0 0-2.4-.9-2.8-3.6zM14.3 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg></div>
         <h3>Fair VPN</h3>
         <div class="sub">iPhone / iOS</div>
         <a class="btn" href="https://apps.apple.com/us/app/fair-vpn/id1533873488" target="_blank" rel="noopener">&#11015; App Store</a>
@@ -2632,12 +2646,32 @@
 (function(){
   // Put your Cloudflare Turnstile SITE key here (leave empty to keep the captcha off).
   window.TS_KEY = '0x4AAAAAAHCB9z3dtzXWdymH';
-  window.alfaTsLoad = function(){
-    if (!window.TS_KEY || !window.turnstile) return;
-    ['tsOrder','tsPay','tsContact'].forEach(id => {
-      if (document.getElementById(id)) turnstile.render('#' + id, { sitekey: window.TS_KEY });
-    });
-  };
+  window.alfaTsRendered = window.alfaTsRendered || {};
+window.alfaTsLoad = function(){
+  if (!window.TS_KEY || !window.turnstile) return;
+  ['tsOrder','tsPay','tsContact'].forEach(function(id){
+    const el = document.getElementById(id);
+    if (!el || window.alfaTsRendered[id] || el.childElementCount) return;
+    try {
+      turnstile.render('#' + id, {
+        sitekey: window.TS_KEY,
+        appearance: 'always',
+        'error-callback': function(){ setTimeout(function(){ try { turnstile.reset('#' + id); } catch(e){} }, 1500); return true; },
+        'expired-callback': function(){ try { turnstile.reset('#' + id); } catch(e){} }
+      });
+      window.alfaTsRendered[id] = true;
+    } catch(e) {}
+  });
+};
+// Load the captcha boxes as soon as the page is ready, and keep checking for a short time in case a form appears later
+document.addEventListener('DOMContentLoaded', function(){
+  let tries = 0;
+  const t = setInterval(function(){
+    window.alfaTsLoad();
+    tries++;
+    if (tries > 40 || (window.alfaTsRendered.tsOrder && window.alfaTsRendered.tsPay && window.alfaTsRendered.tsContact)) clearInterval(t);
+  }, 500);
+});
   window.tokenOf = function(id){
     const i = document.querySelector('#' + id + ' input[name="cf-turnstile-response"]');
     return i ? i.value : '';
