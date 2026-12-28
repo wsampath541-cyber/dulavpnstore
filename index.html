@@ -977,7 +977,7 @@
         <option value="Airtel">Airtel</option>
         <option value="Not sure">Not sure</option>
       </select>
-      <label for="oSupport">Support package (optional)</label><select id="oSupport" style="width:100%;margin-bottom:10px"><option value="None">None</option><option value="DIALOG">DIALOG</option><option value="HUTCH">HUTCH</option><option value="AIRTEL">AIRTEL</option><option value="MOBITEL">MOBITEL</option><option value="SLT">SLT</option></select><div id="supDetails" style="display:none;border:1px solid #1e90ff;border-radius:16px;padding:12px 14px;margin:0 0 12px;background:rgba(7,16,41,.85);box-shadow:0 0 14px rgba(30,144,255,.25)"><div id="supTitle" style="font-size:15px;font-weight:800;color:#60a5fa;margin-bottom:6px"></div><ul id="supList" style="margin:0;padding-left:18px;color:#e6eeff;font-size:14px;line-height:1.7"></ul></div><label for="oNote">Note (package details)</label>
+      <label for="oNote">Note (package details)</label>
       <textarea id="oNote" placeholder="Any extra details"></textarea>
       <div class="omonth-card" style="border:1px solid #1e90ff;border-radius:16px;padding:12px;margin:8px 0 12px;background:rgba(7,16,41,.85);box-shadow:0 0 14px rgba(30,144,255,.25)"><label for="oMonths">Subscription months</label><select id="oMonths" style="width:100%;margin-bottom:10px"><option value="1" selected>1 Month</option><option value="2">2 Months</option><option value="3">3 Months</option><option value="4">4 Months</option><option value="6">6 Months</option><option value="12">12 Months</option></select></div><label for="oPkg">Package</label>
       <select id="oPkg">
@@ -1594,9 +1594,7 @@
     const service = $('oService').value;
     const operator = $('oOperator').value;
     const note0 = $('oNote').value.trim();
-    const supVal = ($('oSupport') && $('oSupport').value) || 'None';
-      const sup = supVal !== 'None' ? ' | Support: ' + supVal : '';
-      const note = 'Payment: ' + $('oPayMethod').value + sup + (note0 ? ' | ' + note0 : '');
+    const note = 'Payment: ' + $('oPayMethod').value + (note0 ? ' | ' + note0 : '');
     if (!name || digits(phone).length < 9) { $('oMsg').textContent = 'Please enter your name and a valid phone number.'; return; }
     $('oMsg').textContent = 'Sending your order...';
     try{
@@ -3502,7 +3500,7 @@ window.__drawQR = function(el, text){
 <script>
 (function(){
   const SUP = {
-    'DIALOG': ['Zoom 724 / 224 (Router / Mobile)', 'Zoom 298 (Router)', 'Zoom 298 / 724 (Router)', 'Video Conferencing 224 / 724 (SIM)', 'Viber 348 / 488 / 1188 (SIM)', 'TikTok 297 / 997 (SIM)'],
+    'DIALOG': ['Zoom 724 / 224 (Router / Mobile)', 'Zoom 298 (Router)', 'Zoom 298 / 724 (Router)', 'Video Conferencing 224 / 724 (SIM)', 'Viber 348 / 488 / 1188 (SIM)', 'TikTok 297 / 997 (SIM)', 'All Social Package (SIM)'],
     'HUTCH': ['Zoom 215 - 30GB (SIM)', 'Zoom 224 / 494 / 794', 'All Social Package (SIM)'],
     'AIRTEL': ['Zoom 215 (SIM)', 'TikTok 297 / 997 (SIM)', 'TikTok 277 (SIM)', 'YouTube 135 / 260 (SIM)', 'Social 148 (SIM)', 'All Social Package (SIM)'],
     'MOBITEL': ['Zoom 188 / 222 / 696 (All IP)'],
@@ -3571,12 +3569,11 @@ window.__drawQR = function(el, text){
       'Email: ' + (v('oEmail') || '-'),
       'Service type: ' + (v('oService') || '-'),
       'SIM operator: ' + (v('oOperator') || '-'),
-      'Support package: ' + (v('oSupport') || 'None'),
       'Note: ' + (v('oNote') || '-'),
       'Total price: ' + (txt('oTotal').replace(/^Total:\s*/, '') || '-'),
       'Payment details: ' + payDetails(pm)
     ];
-    const url = 'https://wa.me/94701693583?text=' + encodeURIComponent('New ALFA order\n' + lines.join('\n'));
+    const url = 'https://wa.me/94710936169?text=' + encodeURIComponent('New ALFA order\n' + lines.join('\n'));
     window.open(url, '_blank', 'noopener');
   });
 })();
