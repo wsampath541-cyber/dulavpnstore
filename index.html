@@ -673,8 +673,8 @@
   #secModal .sbox .plan .price{font-size:20px !important;font-weight:800}
   #secModal .sbox .plan .btn{margin-top:8px}
 
-  /* Speed test: the on-page result card is hidden (the test still runs and the image still downloads) */
-  #btnSpeed ~ .tout, #btnSpeed ~ #spHist{display:none !important}
+  /* Speed test: results are shown after the test finishes */
+  
 
   /* AI chat window: bigger */
   .chat-panel{width:min(440px,94vw) !important;height:min(72vh,640px) !important;bottom:calc(76px + env(safe-area-inset-bottom,0px)) !important}
@@ -822,6 +822,29 @@
   #apps h2, #apps .intro, #apps > p, #apps .qsg li, #apps .qsg h3, #apps .qsg p, #apps .acard p, #apps .acard .sub, #apps .badge-title{color:#67e8f9 !important}
   #apps .acard h3{color:#67e8f9 !important}
   #apps .qsg b{color:#a5f3fc !important}
+
+  /* Order form: the captcha box is always shown with room for it */
+  #tsOrder, #tsPay, #tsContact{display:block !important;visibility:visible !important;min-height:70px;margin-top:10px}
+
+  /* Support Packages: the list sits inside a card */
+  #secModal .support-card{background:rgba(7,16,41,.92) !important;border:1px solid #1e90ff !important;border-radius:16px !important;padding:18px !important;box-shadow:0 0 18px rgba(30,144,255,.3) !important;box-sizing:border-box;width:100%;max-width:100%}
+
+
+
+  /* Apps & VPN Clients cards: same colours as the menu */
+  #apps .acard{background:rgba(3,8,26,.55) !important;border:1px solid #1e90ff !important;box-shadow:0 0 16px rgba(30,144,255,.25) !important}
+  #apps .acard h3, #apps h2, #apps .intro, #apps > p, #apps .qsg li, #apps .qsg h3, #apps .qsg p, #apps .acard p, #apps .acard .sub, #apps .badge-title{color:#bfe3ff !important}
+  #apps .acard .btn{background:rgba(10,77,255,.25) !important;border:1px solid #1e90ff !important;color:#bfe3ff !important}
+  #apps .app-ico{border-color:#1e90ff !important;background:rgba(10,77,255,.15) !important}
+
+  /* Apps & VPN Clients: the intro and setup text sit inside a card */
+  #apps .qsg, #apps .intro{background:rgba(7,16,41,.9) !important;border:1px solid #1e90ff !important;border-radius:16px !important;padding:16px !important;box-shadow:0 0 18px rgba(30,144,255,.3) !important;margin:12px 0 !important}
+
+  /* Support package cards: text colours like the reference design (blue titles, light body text, cyan ticks) */
+  #secModal .support-wrap{color:#e6eeff !important}
+  #secModal .support-wrap div[style*="font-weight:800"]{color:#60a5fa !important}
+  #secModal .support-wrap span[style*="color:#22d3ee"]{color:#22d3ee !important}
+  #secModal .support-wrap div[style*="color:#cfe3ff"]{color:#cfe3ff !important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
@@ -836,10 +859,12 @@
     <span></span><span></span><span></span>
   </button>
   <nav class="menu-panel" id="menuPanel" aria-label="Main menu">
+    <a class="menu-sign" href="#account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#60a5fa" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/></svg> Sign in</a>
     <a href="#" id="openDash">My Dashboard</a>
     <a href="#packages">Packages</a>
+    <a href="#" id="openSupportPkgs">Support Packages</a>
   
-    <a href="#order">Order From</a>
+    <a href="#order">Order Online</a>
     <a href="#howto">How to Order</a>
     <a href="#faq">FAQ</a>
     <a href="#" id="openPay">Payment</a>
@@ -850,9 +875,7 @@
     <a href="#terms">Terms of Service</a>
     <a href="#" id="openRev">Reviews</a>
     <a href="#" id="openContact">Contact</a>
-    <a class="menu-sign" href="#account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#60a5fa" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/></svg> Sign in</a>
     <span id="fxBtn" hidden></span>
-    <a href="https://whatsapp.com/channel/0029Vb99y8pAInPhFMyQis11" target="_blank" rel="noopener">WhatsApp Channel</a>
     <a href="#" id="addHome">Install app</a>
     <a href="#" id="openAdmin">Admin</a>
     <a href="#" id="shareSite" class="menu-share">&#8679; Share ALFA NET</a>
@@ -889,10 +912,10 @@
   <h2 id="packages">&#128142; MONTHLY PACKAGES</h2>
   <section class="plans">
     <div class="plan"><div class="gb">50GB</div><div class="period">1 Month</div><div class="price">Rs. 150</div><a class="btn wide" href="#order" data-pkg="50GB|Rs. 150">Order</a></div>
-    <div class="plan"><div class="gb">100GB</div><div class="period">1 Month</div><div class="price">Rs. 250</div><a class="btn wide" href="#order" data-pkg="100GB|Rs. 250">Order</a></div>
-    <div class="plan hot"><div class="gb">200GB</div><div class="period">1 Month</div><div class="price">Rs. 350</div><a class="btn wide" href="#order" data-pkg="200GB|Rs. 350">Order</a></div>
-    <div class="plan"><div class="gb">300GB</div><div class="period">1 Month</div><div class="price">Rs. 450</div><a class="btn wide" href="#order" data-pkg="300GB|Rs. 450">Order</a></div>
-    <div class="plan hot"><div class="gb">UNLIMITED</div><div class="period">1 Month</div><div class="price">Rs. 550</div><a class="btn wide" href="#order" data-pkg="Unlimited|Rs. 550">Order</a></div>
+    <div class="plan"><div class="gb">100GB</div><div class="period">1 Month</div><div class="price">Rs. 200</div><a class="btn wide" href="#order" data-pkg="100GB|Rs. 200">Order</a></div>
+    <div class="plan hot"><div class="gb">200GB</div><div class="period">1 Month</div><div class="price">Rs. 300</div><a class="btn wide" href="#order" data-pkg="200GB|Rs. 300">Order</a></div>
+    <div class="plan"><div class="gb">300GB</div><div class="period">1 Month</div><div class="price">Rs. 400</div><a class="btn wide" href="#order" data-pkg="300GB|Rs. 400">Order</a></div>
+    <div class="plan hot"><div class="gb">UNLIMITED</div><div class="period">1 Month</div><div class="price">Rs. 500</div><a class="btn wide" href="#order" data-pkg="Unlimited|Rs. 500">Order</a></div>
   </section>
 
   
@@ -939,14 +962,8 @@
       <input id="oName" type="text" placeholder="Your full name">
       <label for="oPhone">WhatsApp / Phone number</label>
       <input id="oPhone" type="tel" placeholder="07XXXXXXXX">
-      <label for="oPkg">Package</label>
-      <select id="oPkg">
-        <option value="50GB|Rs. 150">50GB - Rs. 150</option>
-        <option value="100GB|Rs. 250">100GB - Rs. 250</option>
-        <option value="200GB|Rs. 350" selected>200GB - Rs. 350</option>
-        <option value="300GB|Rs. 450">300GB - Rs. 450</option>
-        <option value="Unlimited|Rs. 550">Unlimited - Rs. 550</option>
-      </select>
+      <label for="oEmail">Email (optional, filled automatically after Google sign-in)</label>
+      <input id="oEmail" type="email" placeholder="you@example.com" style="width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:#000;color:#fff;font-family:inherit;font-size:15px">
       <label for="oService">Service type</label>
       <select id="oService">
         <option value="Mobile" selected>Mobile</option>
@@ -960,18 +977,25 @@
         <option value="Airtel">Airtel</option>
         <option value="Not sure">Not sure</option>
       </select>
-      <label for="oNote">Note (package details)</label>
+      <label for="oSupport">Support package (optional)</label><select id="oSupport" style="width:100%;margin-bottom:10px"><option value="None">None</option><option value="DIALOG">DIALOG</option><option value="HUTCH">HUTCH</option><option value="AIRTEL">AIRTEL</option><option value="MOBITEL">MOBITEL</option><option value="SLT">SLT</option></select><div id="supDetails" style="display:none;border:1px solid #1e90ff;border-radius:16px;padding:12px 14px;margin:0 0 12px;background:rgba(7,16,41,.85);box-shadow:0 0 14px rgba(30,144,255,.25)"><div id="supTitle" style="font-size:15px;font-weight:800;color:#60a5fa;margin-bottom:6px"></div><ul id="supList" style="margin:0;padding-left:18px;color:#e6eeff;font-size:14px;line-height:1.7"></ul></div><label for="oNote">Note (package details)</label>
       <textarea id="oNote" placeholder="Any extra details"></textarea>
-      <label for="oEmail">Email (optional, filled automatically after Google sign-in)</label>
-      <input id="oEmail" type="email" placeholder="you@example.com" style="width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:#000;color:#fff;font-family:inherit;font-size:15px">
+      <div class="omonth-card" style="border:1px solid #1e90ff;border-radius:16px;padding:12px;margin:8px 0 12px;background:rgba(7,16,41,.85);box-shadow:0 0 14px rgba(30,144,255,.25)"><label for="oMonths">Subscription months</label><select id="oMonths" style="width:100%;margin-bottom:10px"><option value="1" selected>1 Month</option><option value="2">2 Months</option><option value="3">3 Months</option><option value="4">4 Months</option><option value="6">6 Months</option><option value="12">12 Months</option></select></div><label for="oPkg">Package</label>
+      <select id="oPkg">
+        <option value="50GB|Rs. 150">50GB - Rs. 150</option>
+        <option value="100GB|Rs. 200">100GB - Rs. 200</option>
+        <option value="200GB|Rs. 300" selected>200GB - Rs. 300</option>
+        <option value="300GB|Rs. 400">300GB - Rs. 400</option>
+        <option value="Unlimited|Rs. 500">Unlimited - Rs. 500</option>
+      </select><div id="oTotal" style="font-size:16px;font-weight:800;color:#bbf7d0;margin:6px 0 12px;padding:14px 16px;border:1px solid #22c55e;border-radius:16px;background:linear-gradient(160deg,rgba(6,40,22,.95),rgba(3,20,12,.95));box-shadow:0 0 16px rgba(34,197,94,.35)">Total: Rs. --</div>
       <label for="oPayMethod">Payment method</label>
       <select id="oPayMethod" style="width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:#000;color:#fff;font-family:inherit;font-size:15px">
         <option value="eZ Cash">eZ Cash</option>
         <option value="Bank transfer">Bank transfer</option>
         <option value="Crypto">Crypto (BTC / USDT)</option>
       </select>
-      <input id="hpOrder" name="website" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
-      <label for="oSlip">Payment slip (bank slip or eZ Cash screenshot, optional) - max 4 MB</label>
+ <div id="ezFeeNote" style="display:none;font-size:13px;color:#fbbf24;margin:6px 0 0">eZ Cash transaction fee: Rs. 30 &nbsp;|&nbsp; Total: <b id="ezTotal"></b></div>
+      
+      <input id="hpOrder" name="website" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true"><label for="oSlip">Payment slip (bank slip or eZ Cash screenshot, optional) - max 4 MB</label>
       <div class="slipdrop" id="slipDrop">Tap here or drop a photo of your payment slip
         <input id="oSlip" type="file" accept="image/*">
         <img id="slipPreview" alt="" hidden>
@@ -980,6 +1004,7 @@
       <button class="btn ghost" id="oPayOpen" type="button" style="width:100%;margin-top:10px">Open Payment details</button>
       <div id="tsOrder" style="margin-top:10px"></div>
       <button class="btn" id="oSubmit" type="button">Place Order</button>
+ <button class="btn" id="oWA" type="button" style="margin-top:10px;background:linear-gradient(90deg,#16a34a,#22c55e)">Send details via WhatsApp</button>
       <div class="omsg" id="oMsg"></div>
     </div>
   </section>
@@ -1006,7 +1031,7 @@
   </section>
   <section class="faq" id="faq">
     <h2>&#10067; FAQ</h2>
-    <details><summary>VPN එක දාගන්න ගාස්තුව කීයද? / How much is it?</summary><p>Monthly packages: 50GB Rs.150, 100GB Rs.250, 200GB Rs.350, 300GB Rs.450, Unlimited Rs.550.</p></details>
+    <details><summary>VPN එක දාගන්න ගාස්තුව කීයද? / How much is it?</summary><p>Monthly packages: 50GB Rs.50, 100GB Rs.150, 200GB Rs.250, 300GB Rs.350, Unlimited Rs.450.</p></details>
     <details><summary>Order එක දාන්නේ කොහොමද? / How do I order?</summary><p>Menu > How to Order හෝ Order Online තෝරලා විස්තර පුරවලා Place Order එබින්න. Order ID එක save කරන්න.</p></details>
     <details><summary>ගෙවීම් කරන්නේ කොහොමද? / How do I pay?</summary><p>eZ Cash හෝ bank transfer. Menu > Payment වල details තියෙනවා. Slip එක order එකේ upload කරන්න.</p></details>
     <details><summary>VPN link එක කොහෙන් ලැබෙනවද? / Where do I get my VPN link?</summary><p>ගෙවීම තහවුරු වුණාට පසු My Dashboard එකේ phone number සහ Order ID දාලා බලන්න.</p></details>
@@ -1131,7 +1156,7 @@
       </div>
     </div>
   
-    <div class="acard ad-card" style="text-align:center"><h3>&#128737; Ad Block &nbsp;&middot;&nbsp; &#9889; Speed Fast</h3><p>Ads block කරලා, speed වේගවත් කරන්න setup එක ගන්න. අලුත්ම updates සහ tips WhatsApp Channel එකෙන්.</p><a class="btn" href="https://whatsapp.com/channel/0029Vb99y8pAInPhFMyQis11" target="_blank" rel="noopener">Join Now</a></div>
+    <div class="acard ad-card" style="text-align:center"><h3>&#128737; Ad Block &nbsp;&middot;&nbsp; &#9889; Speed Fast</h3><p>Block ads and speed up your browsing. Latest updates and tips on our WhatsApp Channel.</p><a class="btn" href="https://whatsapp.com/channel/0029Vb99y8pAInPhFMyQis11" target="_blank" rel="noopener">Join Now</a></div>
   </section>
 </div>
 <div class="tools-modal" id="payModal" aria-hidden="true">
@@ -1154,11 +1179,11 @@
         <input id="pPhone" type="tel" placeholder="07XXXXXXXX">
         <label for="pPkg">Package</label>
         <select id="pPkg">
-          <option value="50GB|150">50GB - Rs. 150</option>
-          <option value="100GB|250">100GB - Rs. 250</option>
-          <option value="200GB|350" selected>200GB - Rs. 350</option>
-          <option value="300GB|450">300GB - Rs. 450</option>
-          <option value="Unlimited|550">Unlimited - Rs. 550</option>
+          <option value="50GB|150">50GB - Rs. 50</option>
+          <option value="100GB|200">100GB - Rs. 200</option>
+          <option value="200GB|300" selected>200GB - Rs. 300</option>
+          <option value="300GB|400">300GB - Rs. 400</option>
+          <option value="Unlimited|500">Unlimited - Rs. 500</option>
         </select>
         <label for="pService">Service type</label>
         <select id="pService">
@@ -1499,11 +1524,11 @@
     const days = parseFloat($('days').value) || 0;
     const total = hrs * gbPerHr * days;
     let plan;
-    if (total <= 50) plan = '50GB (Rs. 150)';
-    else if (total <= 100) plan = '100GB (Rs. 250)';
-    else if (total <= 200) plan = '200GB (Rs. 350)';
-    else if (total <= 300) plan = '300GB (Rs. 450)';
-    else plan = 'Unlimited (Rs. 550)';
+    if (total <= 50) plan = '50GB (Rs. 50)';
+    else if (total <= 100) plan = '100GB (Rs. 150)';
+    else if (total <= 200) plan = '200GB (Rs. 250)';
+    else if (total <= 300) plan = '300GB (Rs. 350)';
+    else plan = 'Unlimited (Rs. 450)';
     $('calcOut').innerHTML = 'Estimated usage: <b>' + Math.round(total) + ' GB / month</b><br>Suggested plan: <b>' + plan + '</b>';
   });
 })();
@@ -1531,7 +1556,7 @@
 <script>
 (function(){
   // Paste the Web app URL from Apps Script (Deploy > Manage deployments) here:
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxE6fPX-Zv3kj7oNmcEuH3LMFngRl-XbZZWn9eQtj2mppA_KXtf_eYcILWvO9eLnHVt/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwRtov2jJIDR1sTuZrf0gfVJ16-JtjO74pXYReaj3LGnfYy1JOP7ILKWH5ZtzLjbsw/exec';
   const $ = id => document.getElementById(id);
   const digits = p => String(p).replace(/\D/g,'').slice(-9);
 
@@ -1565,11 +1590,13 @@
     if ($('hpOrder') && $('hpOrder').value) return;
     const name = $('oName').value.trim();
     const phone = $('oPhone').value.trim();
-    const [pkg, price] = $('oPkg').value.split('|');
+    let [pkg, price] = $('oPkg').value.split('|'); if ($('oPayMethod') && $('oPayMethod').value === 'eZ Cash') { price = 'Rs. ' + ((parseInt(String(price).replace(/\D/g, ''), 10) || 0) + 30); }
     const service = $('oService').value;
     const operator = $('oOperator').value;
     const note0 = $('oNote').value.trim();
-    const note = 'Payment: ' + $('oPayMethod').value + (note0 ? ' | ' + note0 : '');
+    const supVal = ($('oSupport') && $('oSupport').value) || 'None';
+      const sup = supVal !== 'None' ? ' | Support: ' + supVal : '';
+      const note = 'Payment: ' + $('oPayMethod').value + sup + (note0 ? ' | ' + note0 : '');
     if (!name || digits(phone).length < 9) { $('oMsg').textContent = 'Please enter your name and a valid phone number.'; return; }
     $('oMsg').textContent = 'Sending your order...';
     try{
@@ -1826,7 +1853,7 @@
 
 <script>
 (function(){
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxE6fPX-Zv3kj7oNmcEuH3LMFngRl-XbZZWn9eQtj2mppA_KXtf_eYcILWvO9eLnHVt/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwRtov2jJIDR1sTuZrf0gfVJ16-JtjO74pXYReaj3LGnfYy1JOP7ILKWH5ZtzLjbsw/exec';
   function animate(el, target){
     const dur = 1400, start = performance.now();
     function frame(now){
@@ -1967,14 +1994,14 @@
 (function(){
   const $ = id => document.getElementById(id);
   const panel = $('chatPanel'), msgs = $('chatMsgs'), input = $('chatIn');
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxE6fPX-Zv3kj7oNmcEuH3LMFngRl-XbZZWn9eQtj2mppA_KXtf_eYcILWvO9eLnHVt/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwRtov2jJIDR1sTuZrf0gfVJ16-JtjO74pXYReaj3LGnfYy1JOP7ILKWH5ZtzLjbsw/exec';
   const WA = 'https://wa.me/94701693583';
   let LANG = 'en';
 
   const T = {
     en: {
       hello: 'Hi! I can help with packages, ordering, setup, refunds and speed. Pick a quick option or type your question.',
-      packages: 'Monthly packages:\n50GB - Rs. 150\n100GB - Rs. 250\n200GB - Rs. 350\n300GB - Rs. 450\nUnlimited - Rs. 550\n\nChoose one and tap Order to go to the order form.',
+      packages: 'Monthly packages:\n50GB - Rs. 50\n100GB - Rs. 150\n200GB - Rs. 250\n300GB - Rs. 350\nUnlimited - Rs. 450\n\nChoose one and tap Order to go to the order form.',
       order: 'To order:\n1. Open Order Online.\n2. Enter your name and phone number.\n3. Choose a package and service type.\n4. Tap Place Order.\n\nYou will get an Order ID. Save it to check your order in My Dashboard.',
       track: 'Open My Dashboard from the menu. Enter your phone number and Order ID to see your package, date and status.',
       setup: 'Setup guides: open Setup Guides from the menu for videos.\nClient apps: open Apps & VPN from the menu. Copy your config URL, open the app, tap Import from Clipboard, then Connect.',
@@ -2132,7 +2159,7 @@
     }
     box.textContent = 'Loading your orders...';
     try {
-      const r = await fetch('https://script.google.com/macros/s/AKfycbxE6fPX-Zv3kj7oNmcEuH3LMFngRl-XbZZWn9eQtj2mppA_KXtf_eYcILWvO9eLnHVt/exec', {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      const r = await fetch('https://script.google.com/macros/s/AKfycbwRtov2jJIDR1sTuZrf0gfVJ16-JtjO74pXYReaj3LGnfYy1JOP7ILKWH5ZtzLjbsw/exec', {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
         body: JSON.stringify({action:'myorders', credential: window.googleCred})});
       const d = await r.json();
       if (!d.ok){ box.textContent = d.error || 'Could not load orders.'; return; }
@@ -2201,7 +2228,7 @@
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxE6fPX-Zv3kj7oNmcEuH3LMFngRl-XbZZWn9eQtj2mppA_KXtf_eYcILWvO9eLnHVt/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwRtov2jJIDR1sTuZrf0gfVJ16-JtjO74pXYReaj3LGnfYy1JOP7ILKWH5ZtzLjbsw/exec';
   const modal = $('payModal');
   const digits = p => String(p).replace(/\D/g,'').slice(-9);
 
@@ -2434,7 +2461,7 @@
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxE6fPX-Zv3kj7oNmcEuH3LMFngRl-XbZZWn9eQtj2mppA_KXtf_eYcILWvO9eLnHVt/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwRtov2jJIDR1sTuZrf0gfVJ16-JtjO74pXYReaj3LGnfYy1JOP7ILKWH5ZtzLjbsw/exec';
   const store = {
     get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
     set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
@@ -2462,6 +2489,7 @@
         dl: $('dl').textContent, ul: $('ul').textContent, ping: $('png').textContent
       });
       store.set('alfa-speed', list.slice(-20));
+      if (spSt.dataset.autoDl !== spSt.textContent) { spSt.dataset.autoDl = spSt.textContent; setTimeout(function(){ const b = $('dlResults'); if (b) b.click(); }, 400); }
       renderHist();
     }).observe(spSt, { childList: true, characterData: true, subtree: true });
   }
@@ -2615,7 +2643,7 @@
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxE6fPX-Zv3kj7oNmcEuH3LMFngRl-XbZZWn9eQtj2mppA_KXtf_eYcILWvO9eLnHVt/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwRtov2jJIDR1sTuZrf0gfVJ16-JtjO74pXYReaj3LGnfYy1JOP7ILKWH5ZtzLjbsw/exec';
   const m = $('adminModal');
   function setAdmin(show){ m.classList.toggle('open', show); m.setAttribute('aria-hidden', !show); document.body.style.overflow = show ? 'hidden' : ''; }
   $('openAdmin').addEventListener('click', e => { e.preventDefault(); setAdmin(true); });
@@ -3279,6 +3307,280 @@ window.__drawQR = function(el, text){
 </script>
 
 
+
+
+<script>
+(function(){
+  // Ad Block menu item opens the Apps & VPN Clients screen, where the ad block card is
+  const ab = document.getElementById('openAdBlock');
+  const ap = document.getElementById('openApps');
+  if (ab && ap) ab.addEventListener('click', function(e){ e.preventDefault(); ap.click(); });
+})();
+</script>
+
+
+<script>
+(function(){
+  // eZ Cash: Rs. 30 transaction fee is added to the package price
+  function base(){ const v = ($('oPkg') || {}).value || ''; return parseInt(v.split('|')[1].replace(/\D/g,''), 10) || 0; }
+  function $(id){ return document.getElementById(id); }
+  function refreshFee(){
+    const pm = $('oPayMethod'), note = $('ezFeeNote');
+    if (!pm || !note) return;
+    if (pm.value === 'eZ Cash'){ $('ezTotal').textContent = 'Rs. ' + (base() + 30); note.style.display = 'block'; }
+    else { note.style.display = 'none'; }
+  }
+  ['oPkg','oPayMethod'].forEach(function(id){ const el = $(id); if (el) el.addEventListener('change', refreshFee); });
+  refreshFee();
+})();
+</script>
+
+
+<template id="supportPkgsText"><div class="isp-card" style="background:linear-gradient(160deg,rgba(8,42,58,.95),rgba(7,16,41,.95));border:1px solid #22d3ee;border-radius:20px;padding:18px;margin:0 0 16px;box-shadow:0 0 22px rgba(34,211,238,.35)"><div style="font-size:18px;font-weight:800;color:#fff;margin-bottom:4px">ALFA NET BLASTER VPN</div><div style="font-size:12px;color:#9db7e6;margin-bottom:8px">Included with every ISP package</div><div style="display:flex;gap:10px;color:#cfe3ff;font-size:13px;padding:4px 0"><span style="color:#22d3ee;font-weight:800">&#10003;</span>High Speed Connection</div><div style="display:flex;gap:10px;color:#cfe3ff;font-size:13px;padding:4px 0"><span style="color:#22d3ee;font-weight:800">&#10003;</span>Stable &amp; Reliable Network</div><div style="display:flex;gap:10px;color:#cfe3ff;font-size:13px;padding:4px 0"><span style="color:#22d3ee;font-weight:800">&#10003;</span>Low Ping Gaming</div><div style="display:flex;gap:10px;color:#cfe3ff;font-size:13px;padding:4px 0"><span style="color:#22d3ee;font-weight:800">&#10003;</span>All Social Media Support</div></div><div class="isp-card" style="background:linear-gradient(160deg,rgba(10,30,60,.95),rgba(7,16,41,.95));border:1px solid #1e90ff;border-radius:20px;padding:18px;margin:0 0 16px;box-shadow:0 0 20px rgba(30,144,255,.25)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div style="display:flex;align-items:center;gap:10px"><img src="data:image/jpeg;base64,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" alt="DIALOG logo" style="height:34px;width:auto;max-width:120px;background:#fff;border-radius:10px;padding:4px 8px;object-fit:contain"><span style="font-size:20px;font-weight:800;color:#f87171">DIALOG</span></div><span style="font-size:11px;font-weight:700;color:#67e8f9;border:1px solid #22d3ee;border-radius:999px;padding:3px 10px">SIM / ROUTER</span></div><div style="margin:6px 0 10px"><span style="display:inline-block;border:1px solid #22c55e;color:#22c55e;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">&#9889; HIGH SPEED</span><span style="display:inline-block;border:1px solid #22d3ee;color:#22d3ee;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">VLESS &bull; TLS</span></div><div class="isp-vpn" style="border:1px solid #22d3ee;border-radius:14px;padding:12px;margin:8px 0 12px;background:rgba(6,40,52,.5)"><div style="font-size:11px;letter-spacing:1px;color:#9db7e6;margin-bottom:6px">VPN GB &amp; PRICE</div><select class="isp-gb" style="width:100%;padding:10px;border-radius:10px;background:#0b1530;color:#fff;border:1px solid #1e90ff;margin-bottom:8px"><option value="50GB" selected>50GB</option><option value="100GB">100GB</option><option value="200GB">200GB</option><option value="300GB">300GB</option><option value="UNLIMITED">Unlimited</option></select></div><div style="margin-bottom:10px"><span style="display:inline-block;border:1px solid #f87171;color:#f87171;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">ISP SUPPORTED</span><span style="display:inline-block;border:1px solid #f87171;color:#f87171;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">HIGH SPEED</span></div><div style="font-size:12px;color:#9db7e6;letter-spacing:1px;margin:8px 0 2px">SUPPORTED PACKAGES</div><div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Zoom 724 / 224 (Router / Mobile)</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Zoom 298 (Router)</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Zoom 298 / 724 (Router)</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Video Conferencing 224 / 724 (SIM)</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Viber 348 / 488 / 1188 (SIM)</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>TikTok 297 / 997 (SIM)</span></div></div><a class="btn isp-buy" href="#order" style="display:block;text-align:center;margin-top:14px">Buy Now</a></div><div class="isp-card" style="background:linear-gradient(160deg,rgba(10,30,60,.95),rgba(7,16,41,.95));border:1px solid #1e90ff;border-radius:20px;padding:18px;margin:0 0 16px;box-shadow:0 0 20px rgba(30,144,255,.25)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div style="display:flex;align-items:center;gap:10px"><img src="data:image/jpeg;base64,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" alt="HUTCH logo" style="height:34px;width:auto;max-width:120px;background:#fff;border-radius:10px;padding:4px 8px;object-fit:contain"><span style="font-size:20px;font-weight:800;color:#fb923c">HUTCH</span></div><span style="font-size:11px;font-weight:700;color:#67e8f9;border:1px solid #22d3ee;border-radius:999px;padding:3px 10px">SIM / ROUTER</span></div><div style="margin:6px 0 10px"><span style="display:inline-block;border:1px solid #22c55e;color:#22c55e;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">&#9889; HIGH SPEED</span><span style="display:inline-block;border:1px solid #22d3ee;color:#22d3ee;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">VLESS &bull; TLS</span></div><div class="isp-vpn" style="border:1px solid #22d3ee;border-radius:14px;padding:12px;margin:8px 0 12px;background:rgba(6,40,52,.5)"><div style="font-size:11px;letter-spacing:1px;color:#9db7e6;margin-bottom:6px">VPN GB &amp; PRICE</div><select class="isp-gb" style="width:100%;padding:10px;border-radius:10px;background:#0b1530;color:#fff;border:1px solid #1e90ff;margin-bottom:8px"><option value="50GB" selected>50GB</option><option value="100GB">100GB</option><option value="200GB">200GB</option><option value="300GB">300GB</option><option value="UNLIMITED">Unlimited</option></select></div><div style="margin-bottom:10px"><span style="display:inline-block;border:1px solid #fb923c;color:#fb923c;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">ISP SUPPORTED</span><span style="display:inline-block;border:1px solid #fb923c;color:#fb923c;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">HIGH SPEED</span></div><div style="font-size:12px;color:#9db7e6;letter-spacing:1px;margin:8px 0 2px">SUPPORTED PACKAGES</div><div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Zoom 215 - 30GB (SIM)</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Zoom 224 / 494 / 794</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>All Social Package (SIM)</span></div></div><a class="btn isp-buy" href="#order" style="display:block;text-align:center;margin-top:14px">Buy Now</a></div><div class="isp-card" style="background:linear-gradient(160deg,rgba(10,30,60,.95),rgba(7,16,41,.95));border:1px solid #1e90ff;border-radius:20px;padding:18px;margin:0 0 16px;box-shadow:0 0 20px rgba(30,144,255,.25)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div style="display:flex;align-items:center;gap:10px"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA8ADwDASIAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAYHAwQFAQj/xAAtEAABAwMDAgQFBQAAAAAAAAABAgMEAAURBgchEjETMkFhCBRRUoEWImJxof/EABkBAQADAQEAAAAAAAAAAAAAAAABAgQDBv/EACwRAAEDAwIDBgcAAAAAAAAAAAEAAhEDITEEEgVBURMycYGR8AYVIqGxwdH/2gAMAwEAAhEDEQA/APqmlKURKUpREpSlESlKURFKCQVKIAHJJ9KrfU+/mj9OyFxWXn7q+g4UISQpCT9OskA/jNRT4kNX3eEqDpmD4zEWa0XX3EZBkfuKQ0CPTjJHrkfng7d/DzOvTbVy1St63RFAKRERw+4P5Z8g9u/9Vhq6ioX9nSFwvZcM4HoaekGv4nUhru60ZP79Mcyrd0Fuzp/cFxyNAMiNNaR1qjSUgKKc4KkkEgjke/NTSqYsu3lr0tvTC/T3iMwoVsXKmJW4VpaK+pCQVH7vNg/aTW7bd1Jd01IxZJLtmukG5tSkBdvbkIDRbQpWPEXgOAgEZR2P+3p1yBFXMwsWu4RSq1S/h09ntDiDkZt0wJufMq2ULS4kKQoKSexByDXtU5ovVtyasGkNO6Xt1shO3KLJldctbrrTKEOKykDPUon3OBWGFr696WY1zdZjzVwZjXhUOKy6pwqS8SkADkhLQGT0jnipGqbAJ92lcHfD9fe5jSJBgDmfq2jqBeefJXTSqRvW4t7vWmLgy64iPJhXKChM23peYaktOL5AC8K4IIP1q7hXWnWFQnasOt4bU0jWmrkkiPANP3Dv6taeg/LLebjIkSGUqWyhQHKwOACe2Txmqs21ganisTLtLNwnaiuxPjJmhxqJb0hRwFBWOpQ+1A7YGUjJq3KUfS3ODpwo02vNGi+kGg7o9By8JvaMXsuJZ9KxLZAmMPuLmybgVLny3eFyVFPSc48qQOEpHCRwPrUbsm0rVpl21bt9nS4toQ+3bo6220hgOghXUoDK+D64qf0qTSYYkYVWcR1DN213ezjoRbpYkWi1sKFad2wiadl2CS1cZDxssV6KgKQkeKHFFRJx2xmsczaiDMN/ZXcpiYd5fEwsJSnMeUCD4qF4z3HY8VOaVHYMiI94V/mur3mpvv5dd35uoXP29m3ywyrZfNUTrg46406y+GGmvl1NnKSlKRgknvnOfapdDaeYiMtSJBkvIQlLjxQElxQHKsDgZPOBWalWawNMhcK2rqVW7XkRM2AGYFoAjASlKVdZkpSlESlKURKUpRF//9k=" alt="AIRTEL logo" style="height:34px;width:auto;max-width:120px;background:#fff;border-radius:10px;padding:4px 8px;object-fit:contain"><span style="font-size:20px;font-weight:800;color:#f43f5e">AIRTEL</span></div><span style="font-size:11px;font-weight:700;color:#67e8f9;border:1px solid #22d3ee;border-radius:999px;padding:3px 10px">SIM / ROUTER</span></div><div style="margin:6px 0 10px"><span style="display:inline-block;border:1px solid #22c55e;color:#22c55e;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">&#9889; HIGH SPEED</span><span style="display:inline-block;border:1px solid #22d3ee;color:#22d3ee;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">VLESS &bull; TLS</span></div><div class="isp-vpn" style="border:1px solid #22d3ee;border-radius:14px;padding:12px;margin:8px 0 12px;background:rgba(6,40,52,.5)"><div style="font-size:11px;letter-spacing:1px;color:#9db7e6;margin-bottom:6px">VPN GB &amp; PRICE</div><select class="isp-gb" style="width:100%;padding:10px;border-radius:10px;background:#0b1530;color:#fff;border:1px solid #1e90ff;margin-bottom:8px"><option value="50GB" selected>50GB</option><option value="100GB">100GB</option><option value="200GB">200GB</option><option value="300GB">300GB</option><option value="UNLIMITED">Unlimited</option></select></div><div style="margin-bottom:10px"><span style="display:inline-block;border:1px solid #f43f5e;color:#f43f5e;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">ISP SUPPORTED</span><span style="display:inline-block;border:1px solid #f43f5e;color:#f43f5e;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">HIGH SPEED</span></div><div style="font-size:12px;color:#9db7e6;letter-spacing:1px;margin:8px 0 2px">SUPPORTED PACKAGES</div><div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Zoom 215 (SIM)</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>TikTok 297 / 997 (SIM)</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>TikTok 277 (SIM)</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>YouTube 135 / 260 (SIM)</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Social 148 (SIM)</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>All Social Package (SIM)</span></div></div><a class="btn isp-buy" href="#order" style="display:block;text-align:center;margin-top:14px">Buy Now</a></div><div class="isp-card" style="background:linear-gradient(160deg,rgba(10,30,60,.95),rgba(7,16,41,.95));border:1px solid #1e90ff;border-radius:20px;padding:18px;margin:0 0 16px;box-shadow:0 0 20px rgba(30,144,255,.25)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div style="display:flex;align-items:center;gap:10px"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA8AEEDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAAAAcBCAIFBgME/8QAPBAAAQIEAgYFCwEJAAAAAAAAAQIDAAQFEQYhBxITMUFRFBVhlNEIFhgiJTNGUlZxkTIXNkRTVGOSsbL/xAAaAQEAAwEBAQAAAAAAAAAAAAAAAQMFAgQG/8QALBEAAQMBBgQFBQAAAAAAAAAAAQACAxEEEhMUFVIFBlGxISIxQaEWcYGR0f/aAAwDAQACEQMRAD8As9nBGYUdUm+6ICCcybXgixANr8IyKeX5JgsQgjiDElKrb87boIsdX1gOcQAVboyAORKgOUAva5UBBEBBJFzlEap3RICrkXtaJsr5hnugi87/AHgibQQRah3GWHZdbjLtakUOIUUqSXM0kHMGIGOcM2A69kRbk7CKr59u1LP+Kd/7MbRrBzk3hVVfkp9qYDJtMywQQtk358ciD9o+dbxe0PcWxsBosccQlc4hrQaJwefGGbH25IZm/vYk46wyb+3ZH7bWEVQaNM4gq0vTZYgOPKzUdyEjMqPYBGWIaK7h6rzFNddS6plVtdIIChYG9uG+ORxi0FmLcF30qo1Ga7fuiieXnvhggXrkjccnIPPfDBABrkjlydivlzBcxXr0u0fK41WTaFYPz5wyb+3JDMW95AMcYZBSevJDL+5FfLmIJyhr0u0fKarJtCsx06V/nt/mCOegjfxz0WtiFVxxPpCpMtiWrsLanCtqdfQqyE2uHFDnDdwNiamUTDuGZKoN7JrFjjps6mywFgJaBzyCh/uK5T3Uf7VKiMSpmjRzVpkTXRjZwI2i8x2XtcDO17Zxu9M+kWTxbiGTVh9xTVOpqEIlCgamoEfpIHAg3NuFwN4Ma8XL1mila+IGpBqa+CzYWNicZB6pyz0w3ohp89VJ4qampmdTKSygAVdGStJWtIPzXCRfiRHyaWXG29IsnTwhQXVGg4h3LZoShHrrUeACUEm18hCL0h6T6zpIclnKqllosNhGqxcJJHGx3Zkn7nsEbrEOnKqYhcocy7SKcicpKA3tSCoTCdUpWlXGyklQIBy1jbsHl9hhEJb4GtaH8hduwiwx+y7ajzmH5+UfqLdQMxTDJzaxOKZW3sHWQ2ohSP1X1XAUgX1r8DGDUzSRKJnekF+nTHQ1tTobWkhDr62SNnv1gpCgoHdkRe8LSU0iMU5nq+Sw3Jt0csTLLki5MurLinwgLWXMlXCW0hNshbibx5TWkJ1cgumydLl5SRQmURLNbVThYDDy3rlRzWpa1qKibdgin6Usvs0/v2/qpwYU3OgSUxUphiXfnNgao9TJVwSLroW42oJUVlI9RAKgkrVvNyBYExzmKMVUrD6KW29Kzrb8xI7Z5OqCQsPOtqBzyzb4RyitKe0mJlb1CbcZVPvVGXYE++hLLrpBcSvUI2rZUkK1VWtmL2Jjl69X3a61TkvMttGQk+iAoPvBtHHNYjhm4RYchEx8p2QnzNNPuofDDTyq6PWDXyr/ABBGvgijKxrUouPrHkt0isVeeqS8S1Jpc5MOTCkJl2yElaiqwPZePk9Eqi/VNU7s34w+YI9It84FA7susvH0SG9Emi/VNU7s34xJ8kijD4oqndm/GHxE3POJ1C0buyZePokL6JFG+qap3Zvxg9EmjD4oqndm/GH1c84LmGoWjd2TLx9Ehj5JFGHxTVO7N+MQfJIo5H701TuzfjD61jzg1jzhqFo3dky8fRaPzVZ/qnf8RBG8gjzX3Ky6F//Z" alt="MOBITEL logo" style="height:34px;width:auto;max-width:120px;background:#fff;border-radius:10px;padding:4px 8px;object-fit:contain"><span style="font-size:20px;font-weight:800;color:#4ade80">MOBITEL</span></div><span style="font-size:11px;font-weight:700;color:#67e8f9;border:1px solid #22d3ee;border-radius:999px;padding:3px 10px">SIM / ROUTER</span></div><div style="margin:6px 0 10px"><span style="display:inline-block;border:1px solid #22c55e;color:#22c55e;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">&#9889; HIGH SPEED</span><span style="display:inline-block;border:1px solid #22d3ee;color:#22d3ee;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">VLESS &bull; TLS</span></div><div class="isp-vpn" style="border:1px solid #22d3ee;border-radius:14px;padding:12px;margin:8px 0 12px;background:rgba(6,40,52,.5)"><div style="font-size:11px;letter-spacing:1px;color:#9db7e6;margin-bottom:6px">VPN GB &amp; PRICE</div><select class="isp-gb" style="width:100%;padding:10px;border-radius:10px;background:#0b1530;color:#fff;border:1px solid #1e90ff;margin-bottom:8px"><option value="50GB" selected>50GB</option><option value="100GB">100GB</option><option value="200GB">200GB</option><option value="300GB">300GB</option><option value="UNLIMITED">Unlimited</option></select></div><div style="margin-bottom:10px"><span style="display:inline-block;border:1px solid #4ade80;color:#4ade80;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">ISP SUPPORTED</span><span style="display:inline-block;border:1px solid #4ade80;color:#4ade80;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">HIGH SPEED</span></div><div style="font-size:12px;color:#9db7e6;letter-spacing:1px;margin:8px 0 2px">SUPPORTED PACKAGES</div><div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Zoom 188 / 222 / 696 (All IP)</span></div></div><a class="btn isp-buy" href="#order" style="display:block;text-align:center;margin-top:14px">Buy Now</a></div><div class="isp-card" style="background:linear-gradient(160deg,rgba(10,30,60,.95),rgba(7,16,41,.95));border:1px solid #1e90ff;border-radius:20px;padding:18px;margin:0 0 16px;box-shadow:0 0 20px rgba(30,144,255,.25)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div style="display:flex;align-items:center;gap:10px"><img src="data:image/jpeg;base64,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" alt="SLT logo" style="height:34px;width:auto;max-width:120px;background:#fff;border-radius:10px;padding:4px 8px;object-fit:contain"><span style="font-size:20px;font-weight:800;color:#60a5fa">SLT</span></div><span style="font-size:11px;font-weight:700;color:#67e8f9;border:1px solid #22d3ee;border-radius:999px;padding:3px 10px">SIM / ROUTER</span></div><div style="margin:6px 0 10px"><span style="display:inline-block;border:1px solid #22c55e;color:#22c55e;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">&#9889; HIGH SPEED</span><span style="display:inline-block;border:1px solid #22d3ee;color:#22d3ee;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">VLESS &bull; TLS</span></div><div class="isp-vpn" style="border:1px solid #22d3ee;border-radius:14px;padding:12px;margin:8px 0 12px;background:rgba(6,40,52,.5)"><div style="font-size:11px;letter-spacing:1px;color:#9db7e6;margin-bottom:6px">VPN GB &amp; PRICE</div><select class="isp-gb" style="width:100%;padding:10px;border-radius:10px;background:#0b1530;color:#fff;border:1px solid #1e90ff;margin-bottom:8px"><option value="50GB" selected>50GB</option><option value="100GB">100GB</option><option value="200GB">200GB</option><option value="300GB">300GB</option><option value="UNLIMITED">Unlimited</option></select></div><div style="margin-bottom:10px"><span style="display:inline-block;border:1px solid #60a5fa;color:#60a5fa;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">ISP SUPPORTED</span><span style="display:inline-block;border:1px solid #60a5fa;color:#60a5fa;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;margin:0 6px 6px 0">HIGH SPEED</span></div><div style="font-size:12px;color:#9db7e6;letter-spacing:1px;margin:8px 0 2px">SUPPORTED PACKAGES</div><div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Zoom (Fibre / 4G / ADSL)</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Netflix (Fibre / 4G / ADSL)</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Router Zoom</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Fiber Meet Max Zoom 490</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Fiber Meet Max Lite</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Fiber Netflix Unlimited</span></div><div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#e6eeff;font-size:14px;line-height:1.45"><span style="color:#22d3ee;font-weight:800">&#10003;</span><span>Zoom Prepaid 235</span></div></div><a class="btn isp-buy" href="#order" style="display:block;text-align:center;margin-top:14px">Buy Now</a></div></template>
+
+<script>
+(function(){
+  // Support Packages: opens as a popup screen from the menu, with the list in a card
+  const sm = document.getElementById('secModal'), sbox = document.getElementById('secBox'), stitle = document.getElementById('secTitle');
+  const menu = document.getElementById('menuPanel'), menuBtn = document.getElementById('menuBtn');
+  const link = document.getElementById('openSupportPkgs'), tpl = document.getElementById('supportPkgsText');
+  if (!link || !sm || !sbox || !tpl) return;
+  link.addEventListener('click', function(e){
+    e.preventDefault();
+    stitle.textContent = 'SUPPORT PACKAGES';
+    sbox.innerHTML = '';
+    const card = document.createElement('div');
+    card.className = 'support-wrap';
+    card.style.cssText = 'text-align:left';
+    card.innerHTML = tpl.innerHTML;
+    sbox.appendChild(card);
+    if (menu) menu.classList.remove('open');
+    if (menuBtn){ menuBtn.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+    sm.classList.add('open'); sm.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  const BASE = { '50GB': 150, '100GB': 200, '200GB': 300, '300GB': 400, 'UNLIMITED': 500 };
+  let months = 1;
+  const oPkg = document.getElementById('oPkg');
+  const pPkg = document.getElementById('pPkg');
+  function label(m){ return m + (m > 1 ? ' Months' : ' Month'); }
+  function setMonths(m){
+    months = m; window.alfaMonths = m;
+    const om = document.getElementById('oMonths'); if (om) om.value = String(m);
+    document.querySelectorAll('.dur-btn').forEach(function(b){
+      const on = parseInt(b.dataset.months, 10) === m;
+      b.style.background = on ? '#2563eb' : 'transparent';
+      b.style.color = on ? '#fff' : '#cfe3ff';
+      b.style.borderColor = on ? '#2563eb' : '#1e90ff';
+    });
+    document.querySelectorAll('.plans .plan').forEach(function(card){
+      const gb = (card.querySelector('.gb') || {}).textContent || '';
+      const key = gb.trim().toUpperCase();
+      const base = BASE[key] != null ? BASE[key] : BASE[gb.trim()];
+      if (base == null) return;
+      const total = base * m;
+      const pr = card.querySelector('.price'); if (pr) pr.textContent = 'Rs. ' + total;
+      const per = card.querySelector('.period'); if (per) per.textContent = label(m);
+      const btn = card.querySelector('a[data-pkg]');
+      if (btn) btn.setAttribute('data-pkg', gb.trim() + ' ' + m + 'M|Rs. ' + total);
+    });
+    if (oPkg) Array.prototype.forEach.call(oPkg.options, function(o){
+      const name = o.value.split('|')[0].split(' ')[0];
+      const base = BASE[name.toUpperCase()] != null ? BASE[name.toUpperCase()] : BASE[name];
+      if (base == null) return;
+      const total = base * m;
+      const label2 = name + ' ' + m + 'M';
+      o.value = label2 + '|Rs. ' + total;
+      o.textContent = label2 + ' - Rs. ' + total;
+    });
+    if (pPkg) Array.prototype.forEach.call(pPkg.options, function(o){
+      const name = o.value.split('|')[0].split(' ')[0];
+      const base = BASE[name.toUpperCase()] != null ? BASE[name.toUpperCase()] : BASE[name];
+      if (base == null) return;
+      const total = base * m;
+      o.value = name + '|' + total;
+      o.textContent = name + ' ' + m + 'M - Rs. ' + total;
+    });
+    if (oPkg) oPkg.dispatchEvent(new Event('change'));
+  }
+  document.querySelectorAll('.dur-btn').forEach(function(b){
+    b.addEventListener('click', function(){ setMonths(parseInt(b.dataset.months, 10)); });
+  });
+  window.alfaSetMonths = setMonths;
+  setMonths(1);
+})();
+</script>
+
+
+<script>
+(function(){
+  const BASE = { '50GB': 150, '100GB': 200, '200GB': 300, '300GB': 400, 'UNLIMITED': 500 };
+  const sbox = document.getElementById('secBox');
+  if (!sbox) return;
+  function priceFor(key){ return (BASE[key] || 0) * (window.alfaMonths || 1); }
+  function update(sel){
+    const card = sel.closest('.isp-vpn');
+    const out = card && card.querySelector('.isp-price');
+    if (out) out.textContent = 'Rs. ' + priceFor(sel.value) + ((window.alfaMonths || 1) > 1 ? ' / ' + window.alfaMonths + ' Months' : ' / 1 Month');
+  }
+  function updateAll(){ sbox.querySelectorAll('.isp-gb').forEach(update); }
+  sbox.addEventListener('change', function(e){ if (e.target.classList && e.target.classList.contains('isp-gb')) update(e.target); });
+  new MutationObserver(updateAll).observe(sbox, { childList: true });
+  document.querySelectorAll('.dur-btn').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(updateAll, 0); }); });
+})();
+</script>
+
+
+<script>
+(function(){
+  const sbox = document.getElementById('secBox');
+  const oPkg = document.getElementById('oPkg');
+  if (!sbox || !oPkg) return;
+  sbox.addEventListener('click', function(e){
+    const b = e.target.closest && e.target.closest('.isp-buy');
+    if (!b) return;
+    const card = b.closest('.isp-vpn') || (b.closest('.isp-card') && b.closest('.isp-card').querySelector('.isp-vpn'));
+    const sel = card && card.querySelector('.isp-gb');
+    if (!sel) return;
+    const want = sel.value.toUpperCase();
+    const opt = Array.prototype.find.call(oPkg.options, function(o){ return o.value.toUpperCase().indexOf(want + ' ') === 0 || o.value.toUpperCase().indexOf(want + '|') === 0; });
+    if (opt) { oPkg.value = opt.value; oPkg.dispatchEvent(new Event('change')); }
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  const om = document.getElementById('oMonths');
+  if (!om) return;
+  om.addEventListener('change', function(){
+    if (window.alfaSetMonths) window.alfaSetMonths(parseInt(om.value, 10));
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  // Order Online / Order Form from the menu: the real order form opens inside the menu popup screen
+  const sm = document.getElementById('secModal'), sbox = document.getElementById('secBox'), stitle = document.getElementById('secTitle');
+  const menu = document.getElementById('menuPanel'), menuBtn = document.getElementById('menuBtn');
+  const orderSec = document.getElementById('order');
+  if (!sm || !sbox || !orderSec) return;
+  const marker = document.createComment('order-home');
+  orderSec.parentNode.insertBefore(marker, orderSec);
+
+  function restoreOrder(){
+    if (orderSec.parentNode === sbox && marker.parentNode) marker.parentNode.insertBefore(orderSec, marker.nextSibling);
+  }
+  function openOrder(){
+    restoreOrder();
+    sbox.innerHTML = '';
+    sbox.appendChild(orderSec);
+    stitle.textContent = 'ORDER FORM';
+    if (menu) menu.classList.remove('open');
+    if (menuBtn){ menuBtn.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+    sm.classList.add('open'); sm.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+  }
+  // When the popup closes, put the order form back in its place on the page
+  new MutationObserver(function(){ if (!sm.classList.contains('open')) restoreOrder(); })
+    .observe(sm, { attributes: true, attributeFilter: ['class'] });
+
+  document.querySelectorAll('#menuPanel a[href="#order"]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); openOrder(); });
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  const SUP = {
+    'DIALOG': ['Zoom 724 / 224 (Router / Mobile)', 'Zoom 298 (Router)', 'Zoom 298 / 724 (Router)', 'Video Conferencing 224 / 724 (SIM)', 'Viber 348 / 488 / 1188 (SIM)', 'TikTok 297 / 997 (SIM)'],
+    'HUTCH': ['Zoom 215 - 30GB (SIM)', 'Zoom 224 / 494 / 794', 'All Social Package (SIM)'],
+    'AIRTEL': ['Zoom 215 (SIM)', 'TikTok 297 / 997 (SIM)', 'TikTok 277 (SIM)', 'YouTube 135 / 260 (SIM)', 'Social 148 (SIM)', 'All Social Package (SIM)'],
+    'MOBITEL': ['Zoom 188 / 222 / 696 (All IP)'],
+    'SLT': ['Zoom (Fibre / 4G / ADSL)', 'Netflix (Fibre / 4G / ADSL)', 'Router Zoom', 'Fiber Meet Max Zoom 490', 'Fiber Meet Max Lite', 'Fiber Netflix Unlimited', 'Zoom Prepaid 235']
+  };
+  const sel = document.getElementById('oSupport');
+  const box = document.getElementById('supDetails');
+  const title = document.getElementById('supTitle');
+  const list = document.getElementById('supList');
+  if (!sel || !box) return;
+  function show(){
+    const v = sel.value;
+    if (!SUP[v]) { box.style.display = 'none'; return; }
+    title.textContent = v + ' - supported packages';
+    list.innerHTML = '';
+    SUP[v].forEach(function(t){ const li = document.createElement('li'); li.textContent = t; list.appendChild(li); });
+    box.style.display = 'block';
+  }
+  sel.addEventListener('change', show);
+  show();
+})();
+</script>
+
+
+<script>
+(function(){
+  const oPkg = document.getElementById('oPkg');
+  const oMonths = document.getElementById('oMonths');
+  const oPay = document.getElementById('oPayMethod');
+  const out = document.getElementById('oTotal');
+  if (!oPkg || !out) return;
+  function num(s){ return parseInt(String(s || '').replace(/\D/g, ''), 10) || 0; }
+  function refresh(){
+    const parts = (oPkg.value || '').split('|');
+    let price = num(parts[1]);
+    const months = oMonths ? parseInt(oMonths.value, 10) || 1 : 1;
+    const isEz = oPay && oPay.value === 'eZ Cash';
+    const total = price + (isEz ? 30 : 0);
+    out.textContent = 'Total: Rs. ' + total + ' (' + months + (months > 1 ? ' months' : ' month') + (isEz ? ', incl. Rs. 30 eZ Cash fee' : '') + ')';
+  }
+  [oPkg, oMonths, oPay].forEach(function(el){ if (el) el.addEventListener('change', refresh); });
+  refresh();
+})();
+</script>
+
+
+<script>
+(function(){
+  const btn = document.getElementById('oWA');
+  if (!btn) return;
+  const v = function(id){ const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; };
+  const txt = function(id){ const el = document.getElementById(id); return el ? el.textContent.trim() : ''; };
+  function payDetails(method){
+    if (method === 'eZ Cash') return 'eZ Cash: 0779049633';
+    if (method === 'Bank transfer') return "People's Bank - A/C 155200140053750 (MRS DAMAYANTHI VISHAKA SAMARATHUNGE), Kahawatta branch code 00150";
+    if (method === 'Crypto') return 'Crypto (BTC/USDT) - wallet address will be sent on request';
+    return method || '-';
+  }
+  btn.addEventListener('click', function(){
+    const pm = v('oPayMethod');
+    const pkgParts = v('oPkg').split('|');
+    const lines = [
+      'Name: ' + (v('oName') || '-'),
+      'Phone: ' + (v('oPhone') || '-'),
+      'Package: ' + (pkgParts[0] || '-'),
+      'Email: ' + (v('oEmail') || '-'),
+      'Service type: ' + (v('oService') || '-'),
+      'SIM operator: ' + (v('oOperator') || '-'),
+      'Support package: ' + (v('oSupport') || 'None'),
+      'Note: ' + (v('oNote') || '-'),
+      'Total price: ' + (txt('oTotal').replace(/^Total:\s*/, '') || '-'),
+      'Payment details: ' + payDetails(pm)
+    ];
+    const url = 'https://wa.me/94701693583?text=' + encodeURIComponent('New ALFA order\n' + lines.join('\n'));
+    window.open(url, '_blank', 'noopener');
+  });
+})();
+</script>
 
 </body>
 </html>
