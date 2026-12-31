@@ -899,6 +899,27 @@
   #dashModal .odash{background:transparent !important;border:0 !important;box-shadow:none !important;padding:0 !important;margin-top:10px !important}
   #dashModal #dOut{background:transparent !important;border:0 !important;padding:0 !important;box-shadow:none !important}
   #dashModal #dOut > div{margin:0 0 10px !important}
+
+  /* My orders list: stacked cards that fit inside the Sign in popup (no sideways cut-off) */
+  #pOrders{display:block !important;width:100%;max-width:100%;box-sizing:border-box;overflow:hidden;margin-top:12px;text-align:left}
+  #pOrders > *{display:block !important;width:100% !important;max-width:100% !important;box-sizing:border-box;margin:0 0 10px !important;padding:12px 14px !important;border:1px solid #1e90ff !important;border-radius:14px !important;background:rgba(7,16,41,.9) !important;white-space:normal !important;word-break:break-word;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+  #accountModal .abox, #accountModal .abox3, #accountModal section{max-width:100%;box-sizing:border-box}
+
+  /* Speed test: history list is hidden */
+  #spHist{display:none !important}
+
+  /* Expiry date card: same style as the other detail cards */
+  #dashModal #dExpiryRow{background:rgba(7,16,41,.88);border:1px solid #f87171;border-radius:16px;padding:12px 14px;margin:0 0 10px;box-shadow:0 0 12px rgba(248,113,113,.2);display:flex;justify-content:space-between;align-items:center;gap:8px}
+  #dashModal #dExpiryRow > span{font-size:12px;letter-spacing:1px;color:#9db7e6;text-transform:uppercase;flex:1}
+  #dashModal #dExpiryRow > b{font-size:15px;color:#fff}
+
+  /* Terms of Service: each section is a card (same style as How to Order) */
+  .tos .hbox{background:rgba(7,16,41,.92);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:640px;margin:0 auto 14px;line-height:1.8;color:#e6eeff}
+  .tos .hbox h3{color:#60a5fa;margin:0 0 8px}
+  .tos .hbox p{margin:0 0 8px}
+
+  /* Signature line at the bottom of each popup */
+  .popup-sig{text-align:center;color:#60a5fa;font-weight:700;letter-spacing:1px;padding:14px 0 6px;font-size:15px;pointer-events:none}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
@@ -986,7 +1007,7 @@
         <div class="tout">Ping: <span id="png">-</span> ms</div>
         <div class="status" id="spStatus"></div>
         <div class="spHist" id="spHist"></div>
-        <button class="btn ghost dl-btn" id="dlResults" type="button">Download image</button>
+        <button class="btn ghost dl-btn" id="dlResults" type="button">Download</button>
       </div>
       <div class="tcard">
         <h3>My IP &amp; Device</h3>
@@ -1451,31 +1472,31 @@
   <section class="tos" id="terms">
 <h2>Terms of Service</h2>
 <div class="sub">ALFA NET BLASTER</div>
-<h3>1. ඇණවුම් සහ ගෙවීම් (Orders and Payment)</h3>
+<div class="hbox"><h3>1. ඇණවුම් සහ ගෙවීම් (Orders and Payment)</h3>
 <p>ඇණවුමක් "Pending" තත්වයේ පවතින්නේ ගෙවීම සහ තහවුරු කිරීම සම්පූර්ණ වන තුරුය.</p>
 <p>ගෙවීම් ක්‍රම: [eZ Cash / බැංකු මාරුව / වෙනත්].</p>
-<p>මිල සහ පැකේජ විස්තර වෙනස් විය හැකිය. ගෙවා ඇති ඇණවුමක මිල වෙනස් නොවේ.</p>
-<h3>2. වේගය සහ සේවාවේ ගුණාත්මකභාවය (Speed and Quality)</h3>
+<p>මිල සහ පැකේජ විස්තර වෙනස් විය හැකිය. ගෙවා ඇති ඇණවුමක මිල වෙනස් නොවේ.</p></div>
+<div class="hbox"><h3>2. වේගය සහ සේවාවේ ගුණාත්මකභාවය (Speed and Quality)</h3>
 <p>වේගය, ping සහ සම්බන්ධතාවයේ ස්ථායිතාව ජාලය, ස්ථානය, උපාංගය සහ වේලාව අනුව වෙනස් වේ.</p>
 <p>නිශ්චිත වේගයක් හෝ 100% uptime එකක් අපි සහතික නොකරමු.</p>
-<p>සේවාදායක නඩත්තුව හෝ telco ජාල ගැටලු නිසා සේවාව තාවකාලිකව බාධා විය හැකිය.</p>
-<h3>3. පාරිභෝගිකයාගේ වගකීම් (Customer Responsibilities)</h3>
+<p>සේවාදායක නඩත්තුව හෝ telco ජාල ගැටලු නිසා සේවාව තාවකාලිකව බාධා විය හැකිය.</p></div>
+<div class="hbox"><h3>3. පාරිභෝගිකයාගේ වගකීම් (Customer Responsibilities)</h3>
 <p>ශ්‍රී ලංකාවේ නීති, telecom provider ගේ නියම සහ TRCSL රීති අනුගමනය කළ යුතුය.</p>
 <p>Spam, වංචා, hacking, DDoS, malware, හෝ අවසරයක් නොමැති ක්‍රියාකාරකම් සඳහා සේවාව භාවිතා නොකළ යුතුය.</p>
 <p>Config, ගිණුම් හෝ subscription link වෙනත් අයට විකිණීම හෝ බෙදා ගැනීම නොකළ යුතුය (අවසරය ඇති විට හැර).</p>
-<p>ලබා දී ඇති config ගිණුම ආරක්ෂිතව තබා ගන්න.</p>
-<h3>4. ආපසු ගෙවීම (Refund)</h3>
+<p>ලබා දී ඇති config ගිණුම ආරක්ෂිතව තබා ගන්න.</p></div>
+<div class="hbox"><h3>4. ආපසු ගෙවීම (Refund)</h3>
 <p>ඇණවුම සක්‍රිය කිරීමෙන් පසු, පැය 24ක් ඇතුළත, සේවාව භාවිතා කළ නොහැකි වන තාක්ෂණික දෝෂයක් පමණක් සඳහා ආපසු ගෙවීමක් ලැබේ.</p>
 <p>දත්ත භාවිතයෙන් පසු ආපසු ගෙවීමක් නොලැබේ.</p>
-<p>ආපසු ගෙවීම් ඉල්ලීම් පහළ දකුණු පැත්තේ chat බොත්තම හරහා යොමු කරන්න.</p>
-<h3>5. පෞද්ගලිකත්වය (Privacy)</h3>
+<p>ආපසු ගෙවීම් ඉල්ලීම් පහළ දකුණු පැත්තේ chat බොත්තම හරහා යොමු කරන්න.</p></div>
+<div class="hbox"><h3>5. පෞද්ගලිකත්වය (Privacy)</h3>
 <p>ඇණවුම සඳහා අවශ්‍ය දුරකථන අංකය, පැකේජය සහ සේවා විස්තර පමණක් අපි එකතු කරමු.</p>
 <p>මෙම දත්ත භාවිතා වන්නේ ඇණවුම සැකසීමට, සහාය ලබා දීමට සහ නව ඇණවුම් ගැන දැනුම් දීමට පමණි.</p>
-<p>අවශ්‍ය නොවන දත්ත තබා නොගන්නා අතර තුන්වන පාර්ශවයන්ට විකිණීමක් නොකරමු.</p>
-<h3>6. වගකීමේ සීමාව (Limitation of Liability)</h3>
-<p>සේවාව භාවිතා කිරීමෙන් හෝ භාවිතා කළ නොහැකි වීමෙන් ඇතිවන වක්‍ර හෝ ප්‍රතිඵල හානි සඳහා අපි වගකීම භාර නොගනිමු. අපේ වගකීම ගෙවූ මුදල දක්වා පමණි.</p>
-<h3>7. සම්බන්ධ වන්න (Contact)</h3>
-<p>WhatsApp: <b>+94 70 169 3583</b></p>
+<p>අවශ්‍ය නොවන දත්ත තබා නොගන්නා අතර තුන්වන පාර්ශවයන්ට විකිණීමක් නොකරමු.</p></div>
+<div class="hbox"><h3>6. වගකීමේ සීමාව (Limitation of Liability)</h3>
+<p>සේවාව භාවිතා කිරීමෙන් හෝ භාවිතා කළ නොහැකි වීමෙන් ඇතිවන වක්‍ර හෝ ප්‍රතිඵල හානි සඳහා අපි වගකීම භාර නොගනිමු. අපේ වගකීම ගෙවූ මුදල දක්වා පමණි.</p></div>
+<div class="hbox"><h3>7. සම්බන්ධ වන්න (Contact)</h3>
+<p>WhatsApp: <b>+94 70 169 3583</b></p></div>
 </section>
 </div>
 <footer>
@@ -1862,13 +1883,13 @@
     }
   } catch(e) {}
   window.handleCredential = function(resp){
-    window.googleCred = resp.credential;
+    window.googleCred = resp.credential; try { localStorage.setItem('alfa-cred', resp.credential); } catch(e) {}
     try { showProfile(decodeJwt(resp.credential)); } catch(e) {}
   };
   $('pOut').addEventListener('click', () => {
     if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
     try { localStorage.removeItem('alfa-profile'); } catch(e) {}
-    window.googleCred = '';
+    window.googleCred = ''; try { localStorage.removeItem('alfa-cred'); } catch(e) {}
     $('pNameG').textContent = ''; $('pMail').textContent = ''; $('pImg').src = '';
     $('profile').classList.remove('show');
     $('g_id_signin_wrap').style.display = '';
@@ -3751,10 +3772,99 @@ window.__drawQR = function(el, text){
   btn.addEventListener('click', function(e){
     if (window.googleCred) return;
     e.stopImmediatePropagation(); e.preventDefault();
-    if (msg) msg.textContent = 'Please sign in with Google first to view your order.';
+    if (localStorage.getItem('alfa-profile')) { if (window.alfaRefreshCred) window.alfaRefreshCred(); if (msg) msg.textContent = 'Refreshing your sign-in. Please try again in a moment.'; return; } if (msg) msg.textContent = 'Please sign in with Google first to view your order.';
     const link = document.querySelector('#menuPanel a[href="#account"]');
     if (link) link.click();
   }, true);
+})();
+</script>
+
+
+<script>
+(function(){
+  // Restore a still-valid Google sign-in after a page refresh (until the token expires)
+  try {
+    const c = localStorage.getItem('alfa-cred');
+    if (!c) return;
+    const payload = JSON.parse(atob(c.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+    if (payload.exp && payload.exp * 1000 > Date.now()) window.googleCred = c;
+    else localStorage.removeItem('alfa-cred');
+  } catch(e) {}
+})();
+</script>
+
+
+<script>
+(function(){
+  // Expiry date card: order date + 30 days, shown under the order date card
+  const dDate = document.getElementById('dDate');
+  if (!dDate) return;
+  const row = dDate.parentNode;
+  const card = document.createElement('div');
+  card.id = 'dExpiryRow';
+  card.style.display = 'none';
+  card.innerHTML = '<span>Expiry date:</span> <b id="dExpiry"></b>';
+  row.parentNode.insertBefore(card, row.nextSibling);
+  function fmt(d){
+    const p = function(n){ return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function update(){
+    const t = (dDate.textContent || '').trim();
+    const m = t.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) { card.style.display = 'none'; return; }
+    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    d.setDate(d.getDate() + 30);
+    document.getElementById('dExpiry').textContent = fmt(d);
+    card.style.display = 'flex';
+  }
+  new MutationObserver(update).observe(dDate, { childList: true, characterData: true, subtree: true });
+  update();
+})();
+</script>
+
+
+<script>
+(function(){
+  // Keep the sign-in alive until the user signs out: refresh the Google token silently
+  function signedIn(){ try { return !!localStorage.getItem('alfa-profile'); } catch(e) { return false; } }
+  window.alfaRefreshCred = function(){
+    if (signedIn() && window.google && google.accounts && google.accounts.id) { try { google.accounts.id.prompt(); } catch(e) {} }
+  };
+  // On page load: if the saved token has expired but the user is still signed in, get a new one
+  function validToken(c){ try { const p = JSON.parse(atob(c.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); return p.exp && p.exp * 1000 > Date.now() + 60000; } catch(e) { return false; } }
+  try { const c = localStorage.getItem('alfa-cred'); if (c && !validToken(c)) { window.googleCred = ''; localStorage.removeItem('alfa-cred'); } } catch(e) {}
+  setTimeout(function(){ if (!window.googleCred) window.alfaRefreshCred(); }, 2500);
+  // Refresh before the token runs out (about every 40 minutes)
+  setInterval(function(){ if (!window.googleCred || !validToken(window.googleCred)) window.alfaRefreshCred(); }, 40 * 60 * 1000);
+})();
+</script>
+
+
+<script>
+(function(){
+  // The Admin menu item is hidden from visitors. The owner opens it by adding ?admin=1 to the page address.
+  try {
+    if (!/[?&]admin=1/.test(location.search)) {
+      const a = document.getElementById('openAdmin');
+      if (a) a.remove();
+    }
+  } catch(e) {}
+})();
+</script>
+
+
+<script>
+(function(){
+  // The signature text from the Admin popup is shown at the bottom of every other popup
+  var SIG = '♡ 𝓘𝓷𝓾𝓴𝓲 ♡';
+  document.querySelectorAll('.tools-modal').forEach(function(m){
+    if (m.id === 'adminModal') return;
+    var f = document.createElement('div');
+    f.className = 'popup-sig';
+    f.textContent = SIG;
+    m.appendChild(f);
+  });
 })();
 </script>
 
